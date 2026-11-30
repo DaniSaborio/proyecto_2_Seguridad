@@ -1,0 +1,20 @@
+# Vagrant / VirtualBox
+.vagrant/
+*.box
+
+# Node
+node_modules/
+
+# Sistema operativo / editores
+.DS_Store
+Thumbs.db
+*.swp
+*~
+
+# Temporales
+/tmp/
+*.log
+__pycache__/
+
+# Cookies de sesión de laboratorio (se regeneran en cada prueba)
+/tmp/poc_*.txt
