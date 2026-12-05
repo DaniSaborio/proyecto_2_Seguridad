@@ -1,0 +1,4 @@
+# Carpeta para el proyecto exportado de OWASP ZAP o Burp Suite
+# (evidencia OBLIGATORIA segun el enunciado, pag. 7).
+# Exportar aqui: ZAP -> Report/Export Session (.session) o Burp -> Project file,
+# con el historial de las peticiones de VULN-01 (SQLi), VULN-03 (IDOR) y /api/login.

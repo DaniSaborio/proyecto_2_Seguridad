@@ -234,6 +234,43 @@
       <b>Montaje final (antes de los 15 min).</b> Abrí una terminal legible (fuente ≥ 18 pt) y pegá <span class="inl">B="https://yogurjs.iti922.tusandbox.com"</span> para que los comandos de la demo funcionen. Tené de respaldo <span class="inl">evidencias/tool_outputs/poc_all_output.txt</span> y las capturas de <span class="inl">evidencias/screenshots/</span>.
     </div>
 
+    <h2>Herramientas de la auditoría (y cómo mostrarlas si las piden)</h2>
+    <p class="sub">La demo en vivo corre con <b>cURL</b> a propósito, porque es lo más fiable. Pero el reconocimiento usó más herramientas: si preguntan «¿con qué lo hicieron?», esto es lo que mostrás o decís.</p>
+    <div class="kgrid">
+      <div class="kcard">
+        <h4>🛰️ Nmap — reconocimiento (corre en vivo)</h4>
+        <p>Identificó los puertos 80/443, el proxy <code>nginx</code>, las cabeceras HTTP y el certificado TLS. Está instalado; si lo piden, repetí el escaneo (es solo lectura, no toca la app):</p>
+        <pre class="term"><span class="p">$</span> nmap -sT -sV -p 80,443 \
+  --script http-headers,http-title,ssl-cert \
+  yogurjs.iti922.tusandbox.com</pre>
+        <p class="mini say-line"><b>Digo:</b> «Con esto confirmé <code>nginx</code> en 80 y 443, el certificado de Let's Encrypt y las cabeceras de Next.js.»</p>
+        <p class="mini">Salida original guardada en <code>evidencias/tool_outputs/nmap_scan.txt</code>.</p>
+      </div>
+      <div class="kcard">
+        <h4>🦊 DevTools de Firefox — inspección en el navegador</h4>
+        <p>Abrí la app en Firefox y pulsá <code>F12</code>:</p>
+        <ul>
+          <li><b>Pestaña Red:</b> recargá y filtrá <code>JS</code> → aparecen los chunks <code>/_next/static/chunks/*.js</code> de donde salieron las rutas y los IDs de Server Actions.</li>
+          <li><b>Almacenamiento → Cookies:</b> mostrá <code>session</code> (con <code>HttpOnly</code>) y <code>role</code> (texto plano, editable a mano): esa es la raíz de VULN-02.</li>
+          <li><b>Abrí</b> <code>/api/products?q=Web</code>: el campo <code>query</code> (VULN-06) se ve sin herramienta alguna.</li>
+        </ul>
+      </div>
+      <div class="kcard">
+        <h4>🧰 OWASP ZAP / Burp — proxy interceptor <span style="color:var(--red);">(OBLIGATORIO)</span></h4>
+        <p>El enunciado (pág. 7) lo exige como herramienta <b>y</b> pide su <b>sesión exportada</b> como evidencia. Hay que dejarlo listo <b>antes</b> de la defensa:</p>
+        <ul>
+          <li>Instalá <b>OWASP ZAP</b> (requiere Java) o <b>Burp Community</b>.</li>
+          <li>Pasá el navegador por el proxy (ZAP: <code>127.0.0.1:8080</code>) e instalá su certificado CA; verificá que intercepta <code>yogurjs.iti922.tusandbox.com</code>.</li>
+          <li>Interceptá y repetí 3 peticiones clave: la SQLi de <code>/api/products</code> (VULN-01), una factura <code>/api/invoices/{id}</code> (VULN-03) y el <code>/api/login</code>.</li>
+          <li><b>Exportá la sesión</b> a <code>evidencias/burp_zap/</code> (ZAP: <i>Report → Export</i>; Burp: <i>Project file</i>).</li>
+        </ul>
+        <p class="mini say-line"><b>Digo (si preguntan):</b> «El análisis manual se apoyó en ZAP como proxy interceptor; la sesión con las peticiones relevantes está exportada en las evidencias.»</p>
+      </div>
+    </div>
+    <div class="note blue" style="margin-top:14px;">
+      <b>cURL</b> y <b>md5sum</b> son las que usás en los 5 pasos: cURL reproduce cada petición de forma determinista (por eso es la base de la demo en vivo) y <code>md5sum</code> revierte los hashes en el Paso 4. <b>ZAP/Burp es aparte:</b> no se usa en la demo, pero su sesión exportada es evidencia <u>obligatoria</u> (tarjeta de arriba).
+    </div>
+
     <h2>Orden de los 15 minutos</h2>
     <div class="flow">
       <span class="f ale">Alejandro abre (3 min resumen)</span><span class="arr">→</span>
@@ -318,7 +355,7 @@
         <div class="qbox">
           <div class="qt">Preguntas que respondo yo (Daniel)</div>
           <div class="qi"><span class="q">¿Por qué CVSS 9.1 a la SQLi?</span> <span class="a">Vector <code>AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N</code>: por red, baja complejidad, sin privilegios, lee toda la base (C e I altas). No puntúo disponibilidad (DoS fuera de alcance).</span></div>
-          <div class="qi"><span class="q">¿Cómo hallaron los endpoints sin código?</span> <span class="a">Por los bundles JS en <code>/_next/static/chunks/*.js</code>, las respuestas/cabeceras HTTP en DevTools y Burp, y enumeración. Todo quedó en la bitácora.</span></div>
+          <div class="qi"><span class="q">¿Cómo hallaron los endpoints sin código?</span> <span class="a">Por los bundles JS en <code>/_next/static/chunks/*.js</code>, las cabeceras HTTP (Nmap), el proxy ZAP/Burp y las DevTools, más enumeración manual. Todo quedó en la bitácora.</span></div>
           <div class="qi"><span class="q">¿Por qué VULN-04 es de complejidad Alta (AC:H)?</span> <span class="a">Porque depende de obtener antes los hashes (se encadena con la SQLi); no es explotable por sí solo.</span></div>
           <div class="qi"><span class="q">¿No serán falsos positivos de un escáner?</span> <span class="a">No: cada hallazgo lo explotamos manualmente y es reproducible con <code>poc_all.sh</code>. Lo acaban de ver en vivo.</span></div>
         </div>
@@ -340,47 +377,16 @@
         </div>
 
         <div class="moment">
-          <div class="mh"><span class="clk">7:00–11:00</span><span class="mt">Demo — Acto 2: toma de control e impacto</span></div>
+          <div class="mh"><span class="clk">7:00–11:00</span><span class="mt">Demo — Acto 2: el impacto — los datos ya estaban expuestos sin login</span></div>
 
           <div class="do">
-            <div class="lbl"><span class="vln">VULN-05 · A07</span> Paso 5 — Entro como admin y la API filtra el hash otra vez</div>
-            <pre class="term"><span class="p">$</span> curl -sk "$B/api/login" -X POST -H 'Content-Type: application/json' \
-  -d '{"email":"admin@yogur.test","password":"admin"}'
-<span class="o">"role":"admin"</span>   <span class="w">"password_hash":"21232f297a57a5a743894a0e4a801fc3"</span></pre>
-            <div class="exp">
-              <div class="row"><div class="k donde">Dónde</div><div class="v">Contra el endpoint de autenticación <code>/api/login</code> de YogurJS. Ya con la contraseña real del admin que saqué en el paso 4.</div></div>
-              <div class="row"><div class="k como">Cómo</div><div class="v">Ahora es un <b>POST</b> (envío datos, no leo): <code>-X POST</code> fija el método; <code>-H 'Content-Type: application/json'</code> avisa que el cuerpo es JSON; <code>-d '{…}'</code> es el cuerpo con <code>email</code> y <code>password</code>. Mando <code>admin@yogur.test</code> / <code>admin</code>.</div></div>
-              <div class="row"><div class="k porque">Por qué</div><div class="v">Dos cosas a la vez. (1) El login <b>acepta</b> la clave crackeada → entro como <b>admin</b> legítimamente. (2) La respuesta de login <b>devuelve el <code>password_hash</code></b> al cliente: eso es la <b>VULN-05</b>, una fuga innecesaria de material de credenciales que ningún login debería mandar de vuelta.</div></div>
-            </div>
-            <p class="mini say-line"><b>Digo:</b> «Entro como administrador con la clave crackeada. Y la respuesta incluye el hash: fuga innecesaria de credenciales.»</p>
-          </div>
-
-          <div class="do">
-            <div class="lbl"><span class="vln">VULN-02 · A01</span> Paso 6 — Ni hace falta la clave: viewer + cookie role=admin</div>
-            <pre class="term"><span class="c"># sesión de la cuenta de MENOR privilegio (viewer)</span>
-<span class="p">$</span> curl -sk "$B/api/login" -X POST -H 'Content-Type: application/json' \
-  -d '{"email":"viewer@yogur.test","password":"viewer"}' -c /tmp/v.txt >/dev/null
-<span class="p">$</span> VTOK=$(grep session /tmp/v.txt | awk '{print $7}')
-<span class="p">$</span> curl -sk -o /dev/null -w '%{http_code}\n' "$B/users" -b "session=$VTOK; role=viewer"
-<span class="o">307</span>   <span class="c"># denegado con su rol real</span>
-<span class="p">$</span> curl -sk -o /dev/null -w '%{http_code}\n' "$B/users" -b "session=$VTOK; role=admin"
-<span class="w">200</span>   <span class="c"># CONCEDIDO — cambié una palabra en la cookie</span></pre>
-            <div class="exp">
-              <div class="row"><div class="k donde">Dónde</div><div class="v">Contra <code>/users</code>, el <b>panel de administración</b>. Lo ataco desde la cuenta de <b>menor</b> privilegio (<code>viewer</code>) para probar que ni siquiera hace falta ser admin.</div></div>
-              <div class="row"><div class="k como">Cómo</div><div class="v"><b>Línea 1–2:</b> hago login como <code>viewer</code> y <code>-c /tmp/v.txt</code> <b>guarda las cookies</b> que devuelve el servidor en ese archivo. <b>Línea 3:</b> <code>grep session … | awk '{print $7}'</code> saca de ese archivo el <b>valor del token de sesión</b> (la 7.ª columna del formato de cookies) y lo guarda en <code>VTOK</code>. <b>Líneas 4–7:</b> pido <code>/users</code> con <code>-b</code> (enviar cookies) mandando mi sesión real <b>más</b> una cookie <code>role</code> que escribo yo a mano: primero <code>role=viewer</code> → <b>307</b> (me redirige, denegado); luego <b>la misma sesión</b> pero <code>role=admin</code> → <b>200</b> (acceso al panel).</div></div>
-              <div class="row"><div class="k porque">Por qué</div><div class="v">El servidor decide el permiso leyendo la cookie <code>role</code>, que <b>viaja en texto plano y la controla el cliente</b> (<b>VULN-02</b>), en vez de derivar el rol de la sesión en el servidor. Mi sesión no cambió — solo cambié <code>viewer</code> por <code>admin</code> en un valor que yo mando. Escalada de privilegios total sin necesidad de contraseña.</div></div>
-            </div>
-            <p class="mini say-line"><b>Digo:</b> «El rol viaja en una cookie que yo controlo. Un usuario de consulta se vuelve administrador cambiando <code>viewer</code> por <code>admin</code>.»</p>
-          </div>
-
-          <div class="do">
-            <div class="lbl"><span class="vln">VULN-03 · A01</span> Paso 7 — La facturación estaba expuesta sin login</div>
+            <div class="lbl"><span class="vln">VULN-03 · A01</span> Paso 5 — La facturación estaba expuesta sin login</div>
             <pre class="term"><span class="p">$</span> for i in 1 2 3 4 5; do echo -n "factura $i: "; curl -sk "$B/api/invoices/$i" \
   | grep -oE '"client_name":"[^"]*"|"total":[0-9.]+' | tr '\n' ' '; echo; done
 <span class="o">factura 1: "client_name":"Soda La Esquina"     "total":237.3</span>
 <span class="o">factura 2: "client_name":"Ferreteria El Clavo"  "total":203.4</span></pre>
             <div class="exp">
-              <div class="row"><div class="k donde">Dónde</div><div class="v">Contra <code>/api/invoices/{id}</code>, el endpoint de facturas. <b>Vuelvo a ser anónimo</b> (sin cookie ni sesión) a propósito, para mostrar que esto no necesita ni el paso 6.</div></div>
+              <div class="row"><div class="k donde">Dónde</div><div class="v">Contra <code>/api/invoices/{id}</code>, el endpoint de facturas. <b>Vuelvo a ser anónimo</b> (sin cookie ni sesión) a propósito, para mostrar que esto ni siquiera necesita la SQLi ni la clave: funciona por sí solo.</div></div>
               <div class="row"><div class="k como">Cómo</div><div class="v">Un bucle <code>for i in 1 2 3 4 5</code> que pide las facturas con <code>id</code> 1 a 5, una tras otra. De cada respuesta, <code>grep -oE '…'</code> extrae solo el <b>nombre del cliente</b> y el <b>total</b>; <code>tr '\n' ' '</code> los pone en una línea para leerlos fácil.</div></div>
               <div class="row"><div class="k porque">Por qué</div><div class="v">El endpoint <b>no pide sesión ni verifica que la factura sea tuya</b>, y los <code>id</code> son <b>secuenciales</b> (1, 2, 3…): eso es <b>IDOR</b> (<b>VULN-03</b>). Solo incrementando el número enumero las facturas de <b>todos</b> los clientes. Es la fuga de datos que cierra la demostración de impacto.</div></div>
             </div>
@@ -399,7 +405,7 @@
     </div>
 
     <div class="note red">
-      <b>Si falla la demo (ambos).</b> Cae la red → abrir <span class="inl">poc_all_output.txt</span> y las capturas de <span class="inl">evidencias/screenshots/</span>. Un comando falla → correr el respaldo completo <span class="inl">bash evidencias/poc_scripts/poc_all.sh</span>. Se acaba el tiempo → con los pasos 1–4 + el paso 6 ya se cumple el requisito (≥2 hallazgos + cadena).
+      <b>Si falla la demo (ambos).</b> Cae la red → abrir <span class="inl">poc_all_output.txt</span> y las capturas de <span class="inl">evidencias/screenshots/</span>. Un comando falla → correr el respaldo completo <span class="inl">bash evidencias/poc_scripts/poc_all.sh</span>. Se acaba el tiempo → con los pasos 1–2 + el paso 5 ya se cumple el requisito de la defensa (≥2 hallazgos + cadena).
     </div>
   </section>
 
