@@ -256,19 +256,19 @@
         </ul>
       </div>
       <div class="kcard">
-        <h4>🧰 OWASP ZAP / Burp — proxy interceptor <span style="color:var(--red);">(OBLIGATORIO)</span></h4>
-        <p>El enunciado (pág. 7) lo exige como herramienta <b>y</b> pide su <b>sesión exportada</b> como evidencia. Hay que dejarlo listo <b>antes</b> de la defensa:</p>
+        <h4>🧰 OWASP ZAP — proxy interceptor <span style="color:var(--ale);">(OBLIGATORIO · ya capturado ✓)</span></h4>
+        <p>El enunciado (pág. 7) exige una herramienta de proxy interceptor <b>y</b> su <b>sesión exportada</b> como evidencia. <b>Ya está hecho:</b> se interceptaron y reprodujeron las <b>6 vulnerabilidades</b> por el proxy de ZAP y la sesión quedó guardada en el repositorio.</p>
         <ul>
-          <li>Instalá <b>OWASP ZAP</b> (requiere Java) o <b>Burp Community</b>.</li>
-          <li>Pasá el navegador por el proxy (ZAP: <code>127.0.0.1:8080</code>) e instalá su certificado CA; verificá que intercepta <code>yogurjs.iti922.tusandbox.com</code>.</li>
-          <li>Interceptá y repetí 3 peticiones clave: la SQLi de <code>/api/products</code> (VULN-01), una factura <code>/api/invoices/{id}</code> (VULN-03) y el <code>/api/login</code>.</li>
-          <li><b>Exportá la sesión</b> a <code>evidencias/burp_zap/</code> (ZAP: <i>Report → Export</i>; Burp: <i>Project file</i>).</li>
+          <li><b>Qué es:</b> ZAP se pone <i>en medio</i> entre el navegador y el servidor (proxy local en <code>127.0.0.1:8080</code>): registra, deja inspeccionar y <b>reenviar o modificar</b> cada petición HTTP. Es lo que permite "atacar a mano" viendo la petición cruda.</li>
+          <li><b>Qué se capturó (14 peticiones):</b> recon, la SQLi de <code>/api/products</code> (VULN-01/06), la factura <code>/api/invoices/1</code> (VULN-03), el <code>/api/login</code> con fuga de hash y enumeración (VULN-05) y la escalada por cookie <code>role</code> en <code>/users</code>, 307→200 (VULN-02).</li>
+          <li><b>Dónde está:</b> <code>evidencias/burp_zap/</code> → <code>yogurjs.session</code> (+ <code>.data/.properties/.script</code>), más <code>reporte_zap.html</code> (se lee sin abrir ZAP) e <code>history_zap.har</code>.</li>
+          <li><b>Si piden verla en vivo:</b> en ZAP, <i>File → Open Session…</i> y apuntá a <code>yogurjs.session</code>; o simplemente abrí <code>reporte_zap.html</code> en el navegador.</li>
         </ul>
-        <p class="mini say-line"><b>Digo (si preguntan):</b> «El análisis manual se apoyó en ZAP como proxy interceptor; la sesión con las peticiones relevantes está exportada en las evidencias.»</p>
+        <p class="mini say-line"><b>Digo (si preguntan):</b> «El análisis manual se apoyó en ZAP como proxy interceptor; la sesión con las peticiones de las seis vulnerabilidades está exportada en <code>evidencias/burp_zap/</code>, con su reporte HTML.»</p>
       </div>
     </div>
     <div class="note blue" style="margin-top:14px;">
-      <b>cURL</b> y <b>md5sum</b> son las que usás en los 5 pasos: cURL reproduce cada petición de forma determinista (por eso es la base de la demo en vivo) y <code>md5sum</code> revierte los hashes en el Paso 4. <b>ZAP/Burp es aparte:</b> no se usa en la demo, pero su sesión exportada es evidencia <u>obligatoria</u> (tarjeta de arriba).
+      <b>cURL</b> y <b>md5sum</b> son las que usás en los 6 pasos de la demo: cURL reproduce cada petición de forma determinista (por eso es la base de la demo en vivo) y <code>md5sum</code> revierte los hashes en el Paso 4. <b>ZAP es aparte:</b> no se usa en vivo, pero su <b>sesión ya está exportada</b> en <code>evidencias/burp_zap/yogurjs.session</code> (+ <code>reporte_zap.html</code>) como evidencia <u>obligatoria</u> — tené esa carpeta a mano por si la piden.
     </div>
 
     <h2>Orden de los 15 minutos</h2>
@@ -298,7 +298,7 @@
         </div>
 
         <div class="moment">
-          <div class="mh"><span class="clk">3:00–7:00</span><span class="mt">Demo — Acto 1: de anónimo a la clave del admin</span></div>
+          <div class="mh"><span class="clk">3:00–7:00</span><span class="mt">Demo — Acto 1: de anónimo a administrador</span></div>
 
           <div class="do">
             <div class="lbl"><span class="vln">VULN-06 · A02</span> Paso 1 — La API me muestra su propia consulta SQL</div>
@@ -348,14 +348,33 @@
               <div class="row"><div class="k como">Cómo</div><div class="v"><code>echo -n admin</code> imprime el texto <code>admin</code> <b>sin salto de línea</b> (el <code>-n</code> es clave: un salto de más cambiaría el hash); el <code>|</code> lo pasa a <code>md5sum</code>, que calcula su hash MD5. Comparo el resultado con el hash que volqué de la BD.</div></div>
               <div class="row"><div class="k porque">Por qué</div><div class="v">MD5 <b>sin sal</b> (<b>VULN-04</b>) siempre da el mismo hash para la misma contraseña, sin ninguna aleatoriedad. Así que basta probar palabras comunes (o una rainbow table) hasta que un hash coincida. <code>md5("admin")</code> da <b>exactamente</b> el hash de Ana Admin → su contraseña real es <code>admin</code>. Un algoritmo lento y con sal (bcrypt/Argon2) haría esto inviable.</div></div>
             </div>
-            <p class="mini say-line"><b>Digo:</b> «MD5 sin sal está roto. Ya tengo la contraseña real del administrador. Alejandro sigue con el impacto.»</p>
+            <p class="mini say-line"><b>Digo:</b> «MD5 sin sal está roto: ya tengo las contraseñas reales, la del admin (<code>admin</code>) y la del viewer (<code>viewer</code>).»</p>
+          </div>
+
+          <div class="do">
+            <div class="lbl"><span class="vln">VULN-02 · A01</span> Paso 5 — Y ni con eso: un viewer se hace admin cambiando una cookie</div>
+            <pre class="term"><span class="c"># Entro como viewer (su clave salió del crackeo) y guardo SU sesión</span>
+<span class="p">$</span> TOK=$(curl -skX POST "$B/api/login" -H 'Content-Type: application/json' \
+  -d '{"email":"viewer@yogur.test","password":"viewer"}' | grep -oE '"token":"[^"]+"' | cut -d'"' -f4)
+<span class="c"># Misma sesión; cambio SOLO la cookie role:</span>
+<span class="p">$</span> curl -sk -o /dev/null -w 'role=viewer -> %{http_code}\n' --cookie "session=$TOK; role=viewer" "$B/users"
+<span class="o">role=viewer -> 307</span>   <span class="c"># denegado</span>
+<span class="p">$</span> curl -sk -o /dev/null -w 'role=admin  -> %{http_code}\n' --cookie "session=$TOK; role=admin" "$B/users"
+<span class="o">role=admin  -> 200</span>   <span class="c"># ← entro al panel de administración</span></pre>
+            <div class="exp">
+              <div class="row"><div class="k donde">Dónde</div><div class="v">Contra <code>/users</code>, el panel de administración. Me logueo con la cuenta de <b>menor privilegio</b> (<code>viewer</code>, cuya clave saqué en el Paso 4) y manipulo la cookie <code>role</code>, que la app guarda en <b>texto plano y sin firma</b>.</div></div>
+              <div class="row"><div class="k como">Cómo</div><div class="v">Primero un <code>POST</code> a <code>/api/login</code> me devuelve el token de sesión; lo guardo en la variable <code>TOK</code> (el <code>grep</code>/<code>cut</code> solo extrae el valor del campo <code>token</code>). Luego pido <code>/users</code> <b>dos veces con la misma sesión</b>, cambiando únicamente la cookie <code>role</code>: una vez <code>role=viewer</code> y otra <code>role=admin</code>. <code>-w '%{http_code}'</code> imprime solo el código HTTP para ver la diferencia de un vistazo.</div></div>
+              <div class="row"><div class="k porque">Por qué</div><div class="v">El servidor <b>confía en la cookie <code>role</code> que manda el cliente</b> en lugar de derivar el rol desde la sesión (<b>VULN-02</b>). Por eso la <b>misma</b> sesión de viewer es rechazada (<code>307</code>) o aceptada como admin (<code>200</code>) según lo que yo ponga en esa cookie. Es escalada de privilegios: ni siquiera necesito la contraseña del admin, basta con editar un texto.</div></div>
+            </div>
+            <p class="mini say-line"><b>Digo:</b> «La misma sesión de viewer: con <code>role=viewer</code> me rebota (307), con <code>role=admin</code> entro al panel (200). El rol lo decide una cookie que yo controlo. Alejandro sigue con el impacto.»</p>
           </div>
         </div>
 
         <div class="qbox">
           <div class="qt">Preguntas que respondo yo (Daniel)</div>
           <div class="qi"><span class="q">¿Por qué CVSS 9.1 a la SQLi?</span> <span class="a">Vector <code>AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N</code>: por red, baja complejidad, sin privilegios, lee toda la base (C e I altas). No puntúo disponibilidad (DoS fuera de alcance).</span></div>
-          <div class="qi"><span class="q">¿Cómo hallaron los endpoints sin código?</span> <span class="a">Por los bundles JS en <code>/_next/static/chunks/*.js</code>, las cabeceras HTTP (Nmap), el proxy ZAP/Burp y las DevTools, más enumeración manual. Todo quedó en la bitácora.</span></div>
+          <div class="qi"><span class="q">¿Cómo hallaron los endpoints sin código?</span> <span class="a">Leyendo los bundles JS de <code>/_next/static/chunks/*.js</code> (ahí aparecen las rutas <code>/api/*</code> y el id de la Server Action de login), las cabeceras HTTP (Nmap), el tráfico capturado en ZAP y las DevTools, más enumeración manual. Todo quedó en la bitácora.</span></div>
+          <div class="qi"><span class="q">¿Cómo usaron ZAP, la herramienta obligatoria?</span> <span class="a">Como <b>proxy interceptor</b>: enrutamos las peticiones por ZAP (<code>127.0.0.1:8080</code>), que registró y permitió reenviar cada una viendo la petición cruda. La sesión con las 6 vulnerabilidades está exportada en <code>evidencias/burp_zap/yogurjs.session</code>, con <code>reporte_zap.html</code>.</span></div>
           <div class="qi"><span class="q">¿Por qué VULN-04 es de complejidad Alta (AC:H)?</span> <span class="a">Porque depende de obtener antes los hashes (se encadena con la SQLi); no es explotable por sí solo.</span></div>
           <div class="qi"><span class="q">¿No serán falsos positivos de un escáner?</span> <span class="a">No: cada hallazgo lo explotamos manualmente y es reproducible con <code>poc_all.sh</code>. Lo acaban de ver en vivo.</span></div>
         </div>
@@ -380,7 +399,7 @@
           <div class="mh"><span class="clk">7:00–11:00</span><span class="mt">Demo — Acto 2: el impacto — los datos ya estaban expuestos sin login</span></div>
 
           <div class="do">
-            <div class="lbl"><span class="vln">VULN-03 · A01</span> Paso 5 — La facturación estaba expuesta sin login</div>
+            <div class="lbl"><span class="vln">VULN-03 · A01</span> Paso 6 — La facturación estaba expuesta sin login</div>
             <pre class="term"><span class="p">$</span> for i in 1 2 3 4 5; do echo -n "factura $i: "; curl -sk "$B/api/invoices/$i" \
   | grep -oE '"client_name":"[^"]*"|"total":[0-9.]+' | tr '\n' ' '; echo; done
 <span class="o">factura 1: "client_name":"Soda La Esquina"     "total":237.3</span>
@@ -405,7 +424,7 @@
     </div>
 
     <div class="note red">
-      <b>Si falla la demo (ambos).</b> Cae la red → abrir <span class="inl">poc_all_output.txt</span> y las capturas de <span class="inl">evidencias/screenshots/</span>. Un comando falla → correr el respaldo completo <span class="inl">bash evidencias/poc_scripts/poc_all.sh</span>. Se acaba el tiempo → con los pasos 1–2 + el paso 5 ya se cumple el requisito de la defensa (≥2 hallazgos + cadena).
+      <b>Si falla la demo (ambos).</b> Cae la red → abrir <span class="inl">poc_all_output.txt</span> y las capturas de <span class="inl">evidencias/screenshots/</span>. Un comando falla → correr el respaldo completo <span class="inl">bash evidencias/poc_scripts/poc_all.sh</span>. Se acaba el tiempo → con los pasos 1–2 + el paso 6 ya se cumple el requisito de la defensa (≥2 hallazgos + cadena).
     </div>
   </section>
 
@@ -466,7 +485,7 @@
       <div class="vuln-b"><dl>
         <dt>Dónde</dt><dd><code>GET /api/products?q=</code></dd>
         <dt>Qué pasa</dt><dd>El texto de búsqueda <code>q</code> se concatena directo en la consulta SQL sin parametrizar. Se puede cerrar la cadena e inyectar <code>UNION SELECT</code> para leer cualquier tabla (<code>users</code>, <code>clients</code>, <code>invoices</code>).</dd>
-        <dt>Impacto</dt><dd>Lectura total de la base de datos, sin login. Es la raíz de toda la cadena.</dd>
+        <dt>Impacto</dt><dd>Lectura total de la base de datos, sin login. Confirmado en vivo: <code>PostgreSQL 17.12</code>, base <code>yogur</code>, y volcado de la tabla <code>users</code> (correos, roles y hashes). Es la raíz de toda la cadena.</dd>
         <dt>Arreglo</dt><dd>Consultas parametrizadas (<i>prepared statements</i>) + mínimo privilegio del usuario de BD.</dd>
       </dl></div>
     </div>
@@ -475,8 +494,8 @@
       <div class="vuln-h"><span class="id">VULN-02</span><span class="nm">Escalada de privilegios por cookie de rol</span><span class="badge">A01 · CWE-602</span><span class="cvss sev-h">8.1 Alta</span></div>
       <div class="vuln-b"><dl>
         <dt>Dónde</dt><dd><code>/users</code> (cookie <code>role</code>)</dd>
-        <dt>Qué pasa</dt><dd>El rol viaja en una cookie de texto plano, sin firma, separada de la sesión. El servidor confía en ese valor del cliente.</dd>
-        <dt>Impacto</dt><dd>Un <code>viewer</code> cambia <code>role=admin</code> y entra al panel de administración. Rompe el control de acceso (RBAC).</dd>
+        <dt>Qué pasa</dt><dd>El rol viaja en una cookie de texto plano (<code>role</code>), sin firma y sin <code>HttpOnly</code>, separada de la cookie de sesión. El servidor confía en ese valor enviado por el cliente en vez de derivarlo de la sesión.</dd>
+        <dt>Impacto</dt><dd>Confirmado: con la cuenta <code>viewer:viewer</code>, pedir <code>/users</code> con <code>role=viewer</code> → <code>307</code> (denegado); con la <b>misma sesión</b> y solo cambiar a <code>role=admin</code> → <code>200</code> (entra al panel de administración). Rompe por completo el RBAC.</dd>
         <dt>Arreglo</dt><dd>Derivar el rol desde la sesión en el servidor; eliminar la cookie <code>role</code>; autorización central.</dd>
       </dl></div>
     </div>
@@ -505,8 +524,8 @@
       <div class="vuln-h"><span class="id">VULN-05</span><span class="nm">Fuga de hash y enumeración de usuarios</span><span class="badge">A07 · CWE-204</span><span class="cvss sev-m">5.3 Media</span></div>
       <div class="vuln-b"><dl>
         <dt>Dónde</dt><dd><code>POST /api/login</code></dd>
-        <dt>Qué pasa</dt><dd>Responde distinto para usuario inexistente vs. clave mala (permite enumerar cuentas) y devuelve el <code>password_hash</code> en un login exitoso.</dd>
-        <dt>Impacto</dt><dd>Se descubren correos válidos y se filtra material de credenciales al cliente.</dd>
+        <dt>Qué pasa</dt><dd>Un usuario inexistente responde <code>401 {"error":"No such user"}</code> —distinto de una contraseña incorrecta—, lo que permite <b>enumerar</b> qué cuentas existen; y un login exitoso <b>devuelve el <code>password_hash</code></b> dentro del JSON de respuesta.</dd>
+        <dt>Impacto</dt><dd>Se descubren correos válidos (p. ej. <code>admin@yogur.test</code>) y se filtra material de credenciales directo al cliente.</dd>
         <dt>Arreglo</dt><dd>Mensaje de error genérico, nunca devolver el hash, rate limiting.</dd>
       </dl></div>
     </div>
