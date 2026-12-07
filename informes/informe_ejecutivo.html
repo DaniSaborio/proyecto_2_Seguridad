@@ -3,198 +3,104 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>Informe Ejecutivo — Auditoría YogurJS (ITI-922)</title>
+<title>Informe Ejecutivo de Evaluación de Riesgos — YogurJS</title>
 <style>
-  :root { --ink:#1a1a1a; --muted:#555; --line:#d0d0d0; --accent:#0b5cad; --codebg:#f5f6f8; }
+  :root { --ink:#1e293b; --navy:#0f172a; --muted:#64748b; --line:#cbd5e1; --accent:#0b5cad; --bg:#f8fafc; --red:#dc2626; }
   * { box-sizing: border-box; }
   html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   body {
-    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
-    color: var(--ink); line-height: 1.5; max-width: 900px; margin: 0 auto;
-    padding: 28px 32px; font-size: 15px;
+    font-family: "Inter", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    color: var(--ink); line-height: 1.55; max-width: 920px; margin: 0 auto;
+    padding: 28px 34px 60px; font-size: 14.5px; background: #fff;
   }
-  #content { opacity: 0; transition: opacity .2s; }
-  #content.ready { opacity: 1; }
-  h1 { font-size: 1.9em; border-bottom: 3px solid var(--accent); padding-bottom: .25em; margin-top: 1.4em; }
-  h2 { font-size: 1.4em; color: var(--accent); border-bottom: 1px solid var(--line); padding-bottom: .2em; margin-top: 1.6em; }
-  h3 { font-size: 1.15em; margin-top: 1.3em; }
-  h4 { font-size: 1.02em; color: var(--muted); margin-top: 1.1em; }
-  h1,h2,h3,h4 { page-break-after: avoid; }
-  p, li { orphans: 3; widows: 3; }
-  table { border-collapse: collapse; width: 100%; margin: 1em 0; font-size: .9em; page-break-inside: avoid; }
-  th, td { border: 1px solid var(--line); padding: 7px 9px; text-align: left; vertical-align: top; }
-  th { background: #eef3f8; font-weight: 600; }
-  tr:nth-child(even) td { background: #fafbfc; }
-  code { font-family: "JetBrains Mono", Consolas, monospace; background: var(--codebg);
-         padding: 1px 5px; border-radius: 3px; font-size: .86em; }
-  pre { background: var(--codebg); border: 1px solid var(--line); border-radius: 6px;
-        padding: 12px 14px; overflow-x: auto; page-break-inside: avoid; }
+  .cover-page {
+    border: 1px solid var(--line); border-top: 8px solid var(--accent);
+    border-radius: 12px; padding: 38px 36px; margin-bottom: 28px; background: linear-gradient(180deg, #f8fbff 0%, #ffffff 100%);
+  }
+  .cover-page h2 { border: none; color: var(--navy); font-size: 1.75em; margin-top: 14px; }
+  .cover-page h3 { color: var(--accent); font-size: 1.25em; margin-top: 6px; }
+  h1 { font-size: 1.55em; color: var(--navy); border-bottom: 2.5px solid var(--accent); padding-bottom: .25em; margin-top: 1.5em; }
+  h2 { font-size: 1.22em; color: var(--accent); border-bottom: 1px solid #e2e8f0; padding-bottom: .2em; margin-top: 1.35em; }
+  h3 { font-size: 1.05em; color: var(--navy); margin-top: 1.15em; }
+  p { margin: .65em 0; }
+  ul, ol { margin: .5em 0 .8em 1.4em; }
+  li { margin: .3em 0; }
+  table { border-collapse: collapse; width: 100%; margin: .95em 0; font-size: .88em; table-layout: auto; }
+  th, td { border: 1px solid var(--line); padding: 7px 9px; vertical-align: top; word-wrap: break-word; overflow-wrap: anywhere; }
+  th { background: var(--navy); color: #fff; font-weight: 700; font-size: .86em; }
+  tr:nth-child(even) td { background: var(--bg); }
+  code { font-family: "JetBrains Mono", "DejaVu Sans Mono", Consolas, monospace; background: #eef2f6;
+         padding: 1px 5px; border-radius: 4px; font-size: .85em; color: var(--navy); }
+  pre { background: #f6f8fb; border: 1px solid var(--line); border-left: 4px solid var(--accent);
+         border-radius: 6px; padding: 11px 14px; overflow-x: auto; white-space: pre-wrap; word-break: break-word; }
   pre code { background: none; padding: 0; font-size: .82em; line-height: 1.45; }
-  blockquote { border-left: 4px solid var(--accent); margin: 1em 0; padding: .4em 1em;
-               background: #f3f7fb; color: #333; }
-  .mermaid { text-align: center; margin: 1.2em 0; page-break-inside: avoid; }
-  hr { border: none; border-top: 1px solid var(--line); margin: 1.6em 0; }
+  blockquote.callout { border-left: 4px solid var(--accent); background: #eff6ff; padding: 10px 14px; border-radius: 0 8px 8px 0; margin: 1em 0; }
+  blockquote.callout.crit { border-left-color: var(--red); background: #fef2f2; color: #7f1d1d; }
+  figure { margin: 1.1em 0; text-align: center; page-break-inside: avoid; }
+  figure img { max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 2px 6px rgba(15,23,42,.06); }
+  figcaption { font-size: .82em; color: var(--muted); margin-top: 6px; font-style: italic; }
+  hr { border: none; border-top: 1px solid var(--line); margin: 1.4em 0; }
   a { color: var(--accent); text-decoration: none; }
-  @page { size: A4; margin: 16mm 14mm; }
+  .page-break { page-break-before: always; break-before: page; height: 1px; margin: 12px 0; }
+  .no-print { position: fixed; top: 12px; right: 14px; background: var(--accent); color: #fff;
+              border: none; padding: 8px 14px; border-radius: 6px; cursor: pointer; font-size: 13px; font-weight: 700; box-shadow: 0 2px 8px rgba(0,0,0,.2); }
+  @page { size: A4; margin: 15mm 14mm; }
   @media print {
-    body { padding: 0; max-width: none; font-size: 11.5pt; }
-    h1 { page-break-before: auto; }
+    body { padding: 0; max-width: none; font-size: 10.5pt; }
     .no-print { display: none; }
+    .cover-page { page-break-after: always; }
+    h1, h2, h3 { page-break-after: avoid; }
   }
-  .no-print { position: fixed; top: 10px; right: 10px; background: var(--accent); color:#fff;
-              border:none; padding:8px 14px; border-radius:6px; cursor:pointer; font-size:13px; box-shadow:0 2px 6px rgba(0,0,0,.2); }
 </style>
 </head>
 <body>
-<button class="no-print" onclick="window.print()">Imprimir / Guardar como PDF</button>
-<script id="md" type="text/markdown"># 1. Portada
-
-**UNIVERSIDAD TÉCNICA NACIONAL**  
-**Carrera:** Ingeniería del Software | **Curso:** ITI-922 — Seguridad de TI II  
-**Profesor:** Misael Matamoros Soto (<mmatamoros@utn.ac.cr>)  
-
----
-
-## INFORME EJECUTIVO DE EVALUACIÓN DE RIESGOS DE CIBERSEGURIDAD
-### Plataforma de Facturación y Administración **YogurJS**
-
-**Preparado para:** Alta Gerencia y Comité Directivo de YogurJS  
-**Equipo Consultor:** Daniel Saborio & Alejandro Cordero  
-**Fecha:** 1 de diciembre de 2026  
-
-*(Nota: La extensión máxima permitida para este documento es de 5 páginas sin contar esta portada).*
-
----
-
-# 2. Resumen Ejecutivo (Máximo 1 página)
-
-## ¿Qué se evaluó y por qué?
-Se llevó a cabo una evaluación independiente de ciberseguridad sobre la plataforma de facturación para pequeñas empresas **YogurJS** (`https://yogurjs.iti922.tusandbox.com`). El objetivo del ejercicio fue simular el comportamiento de un atacante externo sin conocimiento interno del sistema para identificar riesgos que pudieran comprometer la integridad de la facturación, la confidencialidad de los clientes o la continuidad operativa del negocio.
-
-## Hallazgos Principales
-Durante la auditoría se confirmaron **6 debilidades de seguridad** distribuidas en **5 categorías internacionales de riesgo (OWASP Top 10:2025)**. Lo más grave: un atacante **sin ninguna cuenta ni contraseña** logró, en menos de 10 minutos, extraer toda la base de datos y tomar control administrativo del sistema. Las brechas identificadas permitirían a un actor malintencionado:
-1. **Robar toda la base de datos del negocio:** obtener la lista completa de clientes (con su cédula jurídica y contacto), todas las facturas y las contraseñas de los usuarios, sin necesidad de iniciar sesión.
-2. **Suplantar al administrador del sistema:** descifrar las contraseñas y hacerse pasar por la cuenta administrativa para gestionar usuarios y datos a voluntad.
-3. **Consultar facturas ajenas libremente:** ver las facturas de cualquier empresa cliente (nombre y monto) simplemente cambiando un número en la dirección web.
-
-## Recomendación General
-Se recomienda **suspender el paso a producción / aplicar un plan de contención urgente de 72 horas** enfocado en corregir los controles de acceso y autenticación antes de exponer la plataforma a clientes reales.
-
----
-
-# 3. Postura de Seguridad (1 página)
-
-## 3.1 Calificación Global (Semáforo de Riesgo)
-
-> 🔴 **POSTURA DE SEGURIDAD: CRÍTICA (ROJO)**  
-> **Justificación Ejecutiva:** Aunque la plataforma cuenta con cifrado de comunicaciones (HTTPS válido) y redirige a los usuarios hacia una pantalla de inicio de sesión, los controles internos que resguardan las operaciones de facturación y la separación de roles administrativos presentan debilidades críticas de fácil aprovechamiento que exponen directamente los activos financieros y datos de clientes.
-
-## 3.2 Distribución de Hallazgos por Nivel de Riesgo
-
-| Nivel de Riesgo | Cantidad | Impacto para el Negocio |
-| :--- | :---: | :--- |
-| 🔴 **Crítico** | 1 | Compromiso total de datos financieros o control administrativo del sistema |
-| 🟠 **Alto** | 2 | Manipulación de facturas, acceso cruzado entre cuentas o fraude operativo |
-| 🟡 **Medio** | 3 | Exposición parcial de información comercial o debilidades de configuración |
-| 🟢 **Bajo** | 0 | Oportunidades de mejora preventiva en la plataforma |
-
-## 3.3 Comparación con el Estándar Internacional OWASP Top 10:2025
-La auditoría reveló exposición en 5 de las 10 categorías de mayor riesgo para aplicaciones web a nivel mundial, destacándose fallas en el **Control de Acceso**, **Validación de Entradas**, **Autenticación de Usuarios**, **Diseño de Reglas de Negocio** y **Configuración de Seguridad**.
-
----
-
-# 4. Principales Riesgos para el Negocio (1 a 2 páginas)
-
-## 4.1 Matriz de Probabilidad × Impacto
-
-| Probabilidad \ Impacto | Bajo | Moderado | Alto | Catastrófico |
-| :--- | :---: | :---: | :---: | :---: |
-| **Alta** | Medio | Alto | 🔴 **Riesgo 3, 4** | 🔴 **Riesgo 1, 2** |
-| **Media** | Bajo | 🟡 **Riesgo 5** | Alto | Crítico |
-| **Baja** | Bajo | Bajo | Medio | Alto |
-
-## 4.2 Detalle de los 5 Riesgos Principales
-
-### Riesgo 1: Robo Total de la Base de Datos del Negocio *(Hallazgo técnico VULN-01 — Inyección SQL)*
-- **Escenario de Ataque:** a través del buscador de productos del portal, un atacante **sin cuenta** introduce instrucciones especiales que engañan al sistema para que entregue el contenido completo de la base de datos: la lista de clientes con su cédula jurídica, todas las facturas y las contraseñas de los usuarios.
-- **Impacto Financiero:** exposición de toda la cartera de clientes y montos facturados; costo de notificación, investigación forense y posibles multas.
-- **Impacto Reputacional:** pérdida inmediata de la confianza de las pequeñas empresas que delegan su facturación en YogurJS; es un evento difícil de comunicar sin dañar la marca.
-- **Impacto Legal y Regulatorio:** incumplimiento de la **Ley N.° 8968** (Protección de Datos Personales de Costa Rica) por fuga de datos personales y fiscales de los clientes.
-- **Impacto Operacional:** necesidad de rotar todas las contraseñas y auditar la integridad de los datos.
-- **Probabilidad:** Alta | **Nivel de Riesgo:** 🔴 Crítico
-- **Acción Requerida:** corregir de inmediato la forma en que el sistema construye sus consultas de datos (solución técnica P1).
-
-### Riesgo 2: Suplantación de la Cuenta de Administrador *(VULN-02 y VULN-04)*
-- **Escenario de Ataque:** una vez obtenidas las contraseñas (que están protegidas con un método obsoleto y fácil de descifrar), o incluso con una cuenta básica modificando un valor en su navegador, el atacante se convierte en **administrador** del sistema y puede gestionar usuarios y datos.
-- **Impacto Financiero:** control total sobre la facturación; posibilidad de crear, alterar o eliminar registros con fines fraudulentos.
-- **Impacto Reputacional:** un tercero operando como administrador compromete la credibilidad de toda la plataforma.
-- **Impacto Legal:** responsabilidad por accesos no autorizados y alteración de registros contables de los clientes.
-- **Impacto Operacional:** necesidad de reconstruir la confianza en todas las cuentas y revisar todos los cambios recientes.
-- **Probabilidad:** Alta | **Nivel de Riesgo:** 🔴 Crítico
-- **Acción Requerida:** que el sistema determine el nivel de cada usuario internamente (no confiando en datos del navegador) y adoptar un método moderno de protección de contraseñas.
-
-### Riesgo 3: Consulta No Autorizada de Facturas de Otros Clientes *(VULN-03 — IDOR)*
-- **Escenario de Ataque:** cualquier persona, **sin iniciar sesión**, puede ver las facturas de todas las empresas clientes simplemente cambiando un número en la dirección web (factura 1, 2, 3…).
-- **Impacto Financiero:** exposición de montos y relaciones comerciales que la competencia o un tercero podría aprovechar.
-- **Impacto Reputacional:** percepción de que la plataforma no protege la información confidencial de sus clientes.
-- **Impacto Legal:** divulgación de datos comerciales y personales (Ley N.° 8968).
-- **Impacto Operacional:** revisión de qué información pudo haber sido consultada.
-- **Probabilidad:** Alta | **Nivel de Riesgo:** 🟠 Alto
-- **Acción Requerida:** exigir inicio de sesión y verificar que cada usuario solo vea sus propias facturas.
-
-### Riesgo 4: Debilidad en la Protección de las Contraseñas *(VULN-04 y VULN-05)*
-- **Escenario de Ataque:** las contraseñas se guardan con una técnica anticuada que permite recuperarlas al instante, y el sistema incluso llega a mostrar datos de la contraseña en algunas respuestas. Esto multiplica el daño de cualquier fuga.
-- **Impacto Financiero / Reputacional:** una sola filtración expone de inmediato todas las cuentas; además, los usuarios que reutilizan contraseñas quedan expuestos en otros servicios.
-- **Impacto Legal:** no aplicar medidas razonables de seguridad sobre datos personales.
-- **Impacto Operacional:** obliga a forzar el cambio de contraseña de todos los usuarios.
-- **Probabilidad:** Media-Alta | **Nivel de Riesgo:** 🟠 Alto
-- **Acción Requerida:** migrar a un método moderno de cifrado de contraseñas y dejar de exponer cualquier dato de credenciales.
-
-### Riesgo 5: Exposición de Información Técnica Interna *(VULN-06 — Configuración de Seguridad)*
-- **Escenario de Ataque:** el sistema revela detalles internos de su funcionamiento en sus respuestas, lo que le da pistas a un atacante para preparar ataques más precisos (fue justamente lo que facilitó el Riesgo 1).
-- **Impacto Financiero / Reputacional:** por sí solo no causa una fuga, pero acelera y facilita los demás ataques.
-- **Impacto Operacional:** denota una configuración de desarrollo expuesta al público.
-- **Probabilidad:** Media | **Nivel de Riesgo:** 🟡 Medio
-- **Acción Requerida:** ocultar la información técnica interna y endurecer la configuración antes de salir a producción.
-
----
-
-# 5. Plan de Acción Recomendado (1 página)
-
-| Fase | Plazo | Acciones Clave de Negocio y Tecnología | Responsable | Inversión / Esfuerzo |
-| :--- | :---: | :--- | :--- | :---: |
-| **Fase 1: Contención Urgente** | **0 – 72 Horas** | Bloquear accesos no autorizados entre cuentas y asegurar el módulo de inicio de sesión y facturación. | Equipo de Desarrollo | Bajo – Medio |
-| **Fase 2: Corrección Estructural** | **1 – 2 Semanas** | Auditar todas las reglas de validación de cobros, permisos por rol y blindaje de la base de datos. | Desarrollo y Seguridad | Medio |
-| **Fase 3: Prevención Continua** | **1 Mes** | Establecer revisiones de seguridad automatizadas antes de cada actualización del sistema. | Gerencia de TI | Bajo |
-
----
-
-# 6. Conclusión y Próximos Pasos (0.5 a 1 página)
-
-La plataforma **YogurJS** cuenta con una base tecnológica moderna y ágil, pero requiere cerrar las brechas de control de acceso y validación identificadas antes de operar con información financiera real.
-
-**Próximos pasos sugeridos para la Gerencia:**
-1. Aprobar la ejecución inmediata de la **Fase 1 (Contención en 72 horas)**.
-2. Solicitar una **prueba de re-evaluación (*re-testing*)** una vez aplicadas las correcciones para certificar que los riesgos críticos y altos han sido mitigados a un nivel aceptable (Semáforo Verde).
-</script>
-<div id="content">Renderizando…</div>
-<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
-<script>
-  const raw = document.getElementById('md').textContent;
-  marked.setOptions({ gfm: true, breaks: false });
-  const el = document.getElementById('content');
-  el.innerHTML = marked.parse(raw);
-  // Convertir bloques ```mermaid (marked -> <pre><code class="language-mermaid">) en <div class="mermaid">
-  el.querySelectorAll('code.language-mermaid').forEach(c => {
-    const d = document.createElement('div');
-    d.className = 'mermaid';
-    d.textContent = c.textContent;
-    c.closest('pre').replaceWith(d);
-  });
-  mermaid.initialize({ startOnLoad: false, theme: 'neutral', securityLevel: 'loose' });
-  mermaid.run({ querySelector: '.mermaid' }).finally(() => el.classList.add('ready'));
-  setTimeout(() => el.classList.add('ready'), 1500);
-</script>
+<button class="no-print" onclick="window.print()">Imprimir / Guardar PDF</button>
+<section class="cover-page">
+<p><strong>UNIVERSIDAD TÉCNICA NACIONAL</strong><br/><strong>Carrera:</strong> Ingeniería del Software | <strong>Curso:</strong> ITI-922 — Seguridad de TI II<br/><strong>Profesor:</strong> Misael Matamoros Soto (<a href="mailto:mmatamoros@utn.ac.cr">mmatamoros@utn.ac.cr</a>)</p>
+<hr/>
+<h2>INFORME EJECUTIVO DE EVALUACIÓN DE RIESGOS DE CIBERSEGURIDAD</h2>
+<h3>Plataforma de Facturación y Administración <strong>YogurJS</strong></h3>
+<p><strong>Preparado para:</strong> Alta Gerencia y Comité Directivo de YogurJS<br/><strong>Equipo Consultor:</strong> Daniel Saborio &amp; Alejandro Cordero<br/><strong>Aplicación Evaluada:</strong> <code>https://yogurjs.iti922.tusandbox.com</code> (Modalidad Caja Negra)<br/><strong>Fecha:</strong> 7 de diciembre de 2026<br/><strong>Clasificación:</strong> Confidencial — Uso exclusivo gerencial y académico (ITI-922)</p>
+</section>
+<h1>2. Resumen Ejecutivo</h1>
+<h2>¿Qué se evaluó y por qué?</h2>
+<p>Se realizó una evaluación independiente de ciberseguridad bajo modalidad de <strong>caja negra</strong> sobre la plataforma de facturación para pequeñas empresas <strong>YogurJS</strong> (<code>https://yogurjs.iti922.tusandbox.com</code>). El ejercicio simuló el comportamiento de un actor externo sin acceso al código fuente, al servidor ni a cuentas iniciales, con el propósito de identificar riesgos capaces de comprometer la integridad de la facturación, la confidencialidad de los datos de clientes o la continuidad operativa del negocio.</p>
+<h2>Hallazgos Principales</h2>
+<p>Durante la auditoría se confirmaron <strong>6 debilidades de seguridad</strong> distribuidas en <strong>5 categorías del estándar internacional OWASP Top 10:2025</strong>. El hallazgo de mayor criticidad es que un atacante <strong>sin usuario ni contraseña</strong> logró, en <strong>menos de 10 minutos</strong>, extraer la base de datos completa y obtener acceso administrativo total. Las brechas permitirían a un tercero malintencionado:</p>
+<ol><li><strong>Sustraer toda la base de datos del negocio:</strong> obtener el registro completo de clientes (incluyendo cédula jurídica, correo y teléfono), todas las facturas y las contraseñas de los usuarios sin iniciar sesión.</li><li><strong>Suplantar la cuenta de administrador:</strong> descifrar las credenciales almacenadas con un método obsoleto —o manipular un dato del navegador desde una cuenta de solo lectura— para administrar usuarios y alterar registros financieros.</li><li><strong>Consultar facturas ajenas libremente:</strong> visualizar montos y detalles de facturación de cualquier empresa cliente cambiando un número consecutivo en la dirección web, sin autenticación.</li></ol>
+<h2>Recomendación General</h2>
+<p>Se recomienda <strong>suspender el paso a producción</strong> y aprobar de inmediato un <strong>plan de contención urgente de 72 horas (Fase 1)</strong> enfocado en corregir la validación de consultas, el control de acceso por roles y la protección del módulo de facturación antes de exponer la plataforma a clientes reales.</p>
+<div class="page-break"></div>
+<h1>3. Postura de Seguridad</h1>
+<h2>3.1 Calificación Global (Semáforo de Riesgo)</h2>
+<figure><img src="diagramas/semaforo_postura.png" alt="Semáforo de Postura de Seguridad y Distribución de Hallazgos"/><figcaption>Semáforo de Postura de Seguridad y Distribución de Hallazgos</figcaption></figure>
+<blockquote class="callout crit"><strong>POSTURA DE SEGURIDAD: CRÍTICA (SEMÁFORO ROJO).</strong><br/><strong>Justificación Ejecutiva:</strong> Aunque la plataforma cuenta con cifrado de transporte válido (HTTPS) y una pantalla de inicio de sesión, los controles internos que protegen la base de datos, las facturas y la separación entre roles administrativos presentan fallas críticas de fácil explotación. Un actor anónimo puede comprometer los activos financieros y datos fiscales en minutos.</blockquote>
+<h2>3.2 Distribución de Hallazgos por Nivel de Riesgo</h2>
+<table><thead><tr><th style="text-align:left">Nivel de Riesgo</th><th style="text-align:center">Cantidad</th><th style="text-align:center">Proporción</th><th style="text-align:left">Impacto para el Negocio</th></tr></thead><tbody><tr><td style="text-align:left"><strong>Crítico</strong></td><td style="text-align:center">1</td><td style="text-align:center">16.7 %</td><td style="text-align:left">Exposición total de la base de datos de clientes, facturas y credenciales</td></tr><tr><td style="text-align:left"><strong>Alto</strong></td><td style="text-align:center">2</td><td style="text-align:center">33.3 %</td><td style="text-align:left">Suplantación de administrador, fraude contable y fuga directa de facturas</td></tr><tr><td style="text-align:left"><strong>Medio</strong></td><td style="text-align:center">3</td><td style="text-align:center">50.0 %</td><td style="text-align:left">Debilidad en protección de contraseñas y exposición de pistas internas</td></tr><tr><td style="text-align:left"><strong>Bajo</strong></td><td style="text-align:center">0</td><td style="text-align:center">0.0 %</td><td style="text-align:left">Sin hallazgos de severidad baja clasificados</td></tr></tbody></table>
+<h2>3.3 Comparación con el Estándar Internacional OWASP Top 10:2025</h2>
+<p>La auditoría evidenció exposición en <strong>5 de las 10 categorías</strong> de mayor riesgo web a nivel mundial: <strong>Control de Acceso (A01)</strong>, <strong>Configuración de Seguridad (A02)</strong>, <strong>Protección Criptográfica de Contraseñas (A04)</strong>, <strong>Inyección de Datos (A05)</strong> y <strong>Autenticación de Usuarios (A07)</strong>. Esta concentración en controles fundamentales confirma que se requieren correcciones estructurales antes de operar con pymes reales.</p>
+<div class="page-break"></div>
+<h1>4. Principales Riesgos para el Negocio</h1>
+<h2>4.1 Matriz de Probabilidad × Impacto</h2>
+<figure><img src="diagramas/matriz_riesgo_ejecutiva.png" alt="Matriz de Probabilidad por Impacto para el Negocio"/><figcaption>Matriz de Probabilidad por Impacto para el Negocio</figcaption></figure>
+<h2>4.2 Detalle de los 5 Riesgos Principales</h2>
+<h3>Riesgo 1: Robo Total de la Base de Datos del Negocio <em>(VULN-01)</em></h3>
+<ul><li><strong>Escenario de Ataque:</strong> mediante el buscador de productos del portal, un atacante sin cuenta introduce texto manipulado que obliga al sistema a entregar la base de datos completa: cartera de clientes con cédula jurídica, facturas y credenciales de usuarios.</li><li><strong>Impacto Financiero:</strong> pérdida de cartera y ventaja comercial; costos estimados de contención, forense y notificación a clientes afectados (estimación conservadora de USD 15 000 – 45 000 para una operación pyme) más eventuales sanciones administrativas.</li><li><strong>Impacto Reputacional:</strong> daño grave e inmediato a la credibilidad de YogurJS frente a las pequeñas empresas que delegan su facturación en la plataforma, con alto riesgo de cancelación masiva de suscripciones.</li><li><strong>Impacto Legal y Regulatorio:</strong> incumplimiento directo de la <strong>Ley N.° 8968</strong> (Protección de la Persona frente al Tratamiento de sus Datos Personales de Costa Rica), con multas ante la PRODHAB de <strong>5 a 30 salarios base</strong> según la gravedad de la falta.</li><li><strong>Impacto Operacional:</strong> obliga a suspender temporalmente el servicio, rotar todas las credenciales y auditar la integridad de los registros.</li><li><strong>Probabilidad:</strong> Alta | <strong>Nivel de Riesgo:</strong> Crítico | <strong>Acción Requerida:</strong> corregir de inmediato la construcción de consultas de datos (Prioridad P1, 24–72 h).</li></ul>
+<h3>Riesgo 2: Suplantación de la Cuenta de Administrador <em>(VULN-02 y VULN-04)</em></h3>
+<ul><li><strong>Escenario de Ataque:</strong> un atacante con credenciales recuperadas —o cualquier usuario básico de solo lectura que modifique un valor en su navegador— asume el rol de administrador y accede a la gestión total de cuentas y datos.</li><li><strong>Impacto Financiero:</strong> fraude contable por alteración o eliminación de facturas y creación de usuarios no autorizados; posibles pérdidas directas de ingresos y reclamos contractuales de clientes.</li><li><strong>Impacto Reputacional:</strong> la operación de un tercero con privilegios administrativos destruye la confianza en la plataforma y su gobierno interno.</li><li><strong>Impacto Legal:</strong> responsabilidad civil y tributaria por alteración de registros contables y accesos no autorizados.</li><li><strong>Impacto Operacional:</strong> requiere revocar todas las sesiones activas y auditar el historial de cambios administrativos.</li><li><strong>Probabilidad:</strong> Alta | <strong>Nivel de Riesgo:</strong> Crítico | <strong>Acción Requerida:</strong> validar los roles exclusivamente en el servidor y modernizar el resguardo de contraseñas (Prioridad P1, 24–72 h).</li></ul>
+<h3>Riesgo 3: Consulta No Autorizada de Facturas de Otros Clientes <em>(VULN-03)</em></h3>
+<ul><li><strong>Escenario de Ataque:</strong> cualquier persona en Internet, sin iniciar sesión, puede consultar las facturas de todas las empresas clientes simplemente incrementando un número consecutivo en la dirección web (1, 2, 3…).</li><li><strong>Impacto Financiero:</strong> filtración de precios, volúmenes de venta y relaciones comerciales aprovechables por competidores o actores de ingeniería social.</li><li><strong>Impacto Reputacional:</strong> percepción de descuido básico sobre información financiera confidencial.</li><li><strong>Impacto Legal:</strong> divulgación no autorizada de información comercial y personal bajo la <strong>Ley N.° 8968</strong>.</li><li><strong>Impacto Operacional:</strong> necesidad de rastrear qué facturas fueron consultadas y notificar a los clientes afectados.</li><li><strong>Probabilidad:</strong> Alta | <strong>Nivel de Riesgo:</strong> Alto | <strong>Acción Requerida:</strong> exigir inicio de sesión, verificar que cada usuario acceda únicamente a sus propias facturas y sustituir numeraciones predecibles (Prioridad P1, 24–72 h).</li></ul>
+<h3>Riesgo 4: Debilidad en la Protección de las Contraseñas <em>(VULN-04 y VULN-05)</em></h3>
+<ul><li><strong>Escenario de Ataque:</strong> las contraseñas se resguardan con una técnica obsoleta que permite recuperarlas en segundos ante cualquier filtración; además, el sistema permite descubrir qué correos están registrados y llega a exponer datos de credenciales en sus respuestas.</li><li><strong>Impacto Financiero y Reputacional:</strong> convierte cualquier fuga parcial en el compromiso inmediato de todas las cuentas y expone a usuarios que reutilizan claves en otros servicios.</li><li><strong>Impacto Legal:</strong> incumplimiento del deber de aplicar medidas de seguridad razonables sobre datos personales (Ley N.° 8968).</li><li><strong>Impacto Operacional:</strong> exige forzar el restablecimiento de contraseñas de toda la base de usuarios.</li><li><strong>Probabilidad:</strong> Alta | <strong>Nivel de Riesgo:</strong> Alto | <strong>Acción Requerida:</strong> migrar a un estándar moderno de protección de contraseñas, unificar mensajes de error y eliminar cualquier dato de credencial en respuestas (Prioridad P2, 1–2 semanas).</li></ul>
+<h3>Riesgo 5: Exposición de Información Técnica Interna <em>(VULN-06)</em></h3>
+<ul><li><strong>Escenario de Ataque:</strong> el sistema devuelve detalles internos de sus consultas en respuestas públicas, brindando un mapa exacto que aceleró la ejecución del Riesgo 1.</li><li><strong>Impacto Financiero y Reputacional:</strong> por sí solo no genera fuga directa, pero reduce al mínimo el esfuerzo de un atacante para encadenar brechas críticas.</li><li><strong>Impacto Legal y Operacional:</strong> evidencia configuración de desarrollo expuesta al público, aumentando la superficie de auditoría y mantenimiento.</li><li><strong>Probabilidad:</strong> Media | <strong>Nivel de Riesgo:</strong> Medio | <strong>Acción Requerida:</strong> deshabilitar salidas de depuración y endurecer la configuración de producción (Prioridad P3, 2–4 semanas).</li></ul>
+<div class="page-break"></div>
+<h1>5. Plan de Acción Recomendado</h1>
+<p>La mayoría de los riesgos críticos y altos se concentran en pocas funciones clave y pueden contenerse con <strong>inversión baja a moderada</strong> siguiendo un cronograma escalonado:</p>
+<table><thead><tr><th style="text-align:left">Fase</th><th style="text-align:center">Plazo</th><th style="text-align:left">Acciones Clave de Negocio y Tecnología</th><th style="text-align:left">Responsable</th><th style="text-align:center">Esfuerzo / Inversión</th></tr></thead><tbody><tr><td style="text-align:left"><strong>Fase 1: Contención Urgente (P1)</strong></td><td style="text-align:center"><strong>0 – 72 Horas</strong></td><td style="text-align:left">Bloquear la exposición de la base de datos en el buscador, validar permisos por rol exclusivamente en el servidor y exigir sesión y propiedad en las facturas.</td><td style="text-align:left">Equipo de Desarrollo</td><td style="text-align:center">Bajo – Medio</td></tr><tr><td style="text-align:left"><strong>Fase 2: Corrección Estructural (P2)</strong></td><td style="text-align:center"><strong>1 – 2 Semanas</strong></td><td style="text-align:left">Adoptar almacenamiento moderno de contraseñas con cambio obligatorio de claves, unificar mensajes de acceso y suprimir datos de credenciales en respuestas.</td><td style="text-align:left">Desarrollo y Seguridad</td><td style="text-align:center">Medio</td></tr><tr><td style="text-align:left"><strong>Fase 3: Prevención Continua (P3)</strong></td><td style="text-align:center"><strong>2 – 4 Semanas</strong></td><td style="text-align:left">Deshabilitar información de depuración, endurecer la configuración productiva e integrar revisiones automatizadas de seguridad antes de cada despliegue.</td><td style="text-align:left">Gerencia de TI</td><td style="text-align:center">Bajo</td></tr></tbody></table>
+<h1>6. Conclusión y Próximos Pasos</h1>
+<p>La plataforma <strong>YogurJS</strong> cuenta con una base tecnológica moderna y funcional para atender pequeñas empresas, pero su estado actual (<strong>Semáforo Rojo</strong>) presenta riesgos críticos inaceptables para operar con datos financieros reales. El costo de corregir estas brechas antes del lanzamiento es una fracción mínima del impacto financiero, legal y reputacional que provocaría una filtración real bajo la Ley N.° 8968.</p>
+<p><strong>Próximos pasos recomendados para la Alta Gerencia:</strong></p>
+<ol><li><strong>Aprobar la congelación temporal del paso a producción</strong> y autorizar la ejecución inmediata de la <strong>Fase 1 (0–72 horas)</strong>.</li><li><strong>Designar un responsable técnico</strong> para dar seguimiento semanal al cierre de las Fases 1, 2 y 3 con métricas de avance.</li><li><strong>Solicitar una prueba de re-evaluación (<em>re-testing</em>) independiente</strong> una vez aplicadas las correcciones críticas y altas, a fin de certificar la mitigación del riesgo y autorizar el paso a <strong>Semáforo Verde</strong>.</li></ol>
 </body>
 </html>
