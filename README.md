@@ -30,14 +30,17 @@
 ```
 ├── bitacora/lab_notebook.md         Bitácora de pruebas (Fases PTES 1–7)
 ├── evidencias/
-│   ├── screenshots/                 Capturas con URL visible
+│   ├── burp_zap/                    Sesión OWASP ZAP, reporte HTML y HAR
+│   ├── screenshots/                 Capturas de los hallazgos
 │   ├── tool_outputs/                Salidas de nmap, dumps SQLi, cookies
 │   ├── poc_scripts/                 PoC reproducibles (poc_all.sh)
 │   └── http/                        Respuestas HTML y chunks capturados
 ├── informes/
-│   ├── informe_tecnico.md           Informe técnico (50%)
-│   └── informe_ejecutivo.md         Informe ejecutivo (30%)
-├── guion_proyecto.html              Guion y panel de apoyo para la defensa
+│   ├── diagramas/                   Diagramas y gráficos en PNG de alta resolución
+│   ├── informe_tecnico.{md,html,pdf}   Informe técnico (50%)
+│   └── informe_ejecutivo.{md,html,pdf} Informe ejecutivo (30%)
+├── guion_defensa.html               Guion cronológico de video para la defensa (20%)
+├── guion_proyecto.html              Panel de apoyo de auditoría
 └── Vagrantfile                      Despliegue de la caja negra
 ```
 

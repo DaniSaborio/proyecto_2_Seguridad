@@ -28,7 +28,9 @@
     - Descripción meta: *"Invoicing app for small businesses"*.
     - Redirección inicial: `/` → `HTTP 307` → `/dashboard`, y `/dashboard` sin sesión → `HTTP 307` → `/login`.
     - Formulario `/login`: Next.js Server Actions (`ActionForm`, Server Action ID `602b7589653bfeea4d5d49aed277d97d83c7dd3741`, campos `email` y `password`).
-- `[2026-11-30 15:05] [WSTG-INFO-03]` Revisión de metadatos (`/robots.txt`, `/sitemap.xml`, `/.well-known/`) → sin archivos relevantes expuestos.
+- `[2026-11-30 15:05] [WSTG-INFO-03]` Revisión de metadatos (`/robots.txt`, `/sitemap.xml`, `/.well-known/`) → NEGATIVO (sin archivos sensibles expuestos).
+- `[2026-11-30 15:15] [WSTG-ATHZ-01]` Acceso directo sin cookies a `/dashboard` y `/users` → NEGATIVO (`HTTP 307` hacia `/login`; redirección de interfaz activa).
+- `[2026-11-30 15:18] [WSTG-SESS-02]` Revisión de atributos de cookies emitidas: `session` cuenta con `HttpOnly` → NEGATIVO para robo vía XSS directo sobre `session`, pero se detecta cookie independiente `role` sin `HttpOnly` ni firma (ver VULN-02).
 - `[2026-11-30 15:20] [WSTG-INFO-05]` Inspección de bundles de cliente `/_next/static/chunks/*.js` (en especial `0umf92h1sb77c.js`, `1wtwwuk742q_t.js`) → se identifican rutas `/dashboard`, `/users` y endpoints de API `/api/products`, `/api/invoices/{id}`, `/api/login`. (`evidencias/http/login.html`, `evidencias/http/chunks/`)
 - `[2026-11-30 15:35] [WSTG-CONF-05]` Enumeración de puntos de entrada EP-01 a EP-06 → COMPLETADO (ver tabla §5.3 del informe técnico).
 
@@ -76,3 +78,5 @@
 - `[2026-12-01 09:30] [PTES-F7]` Cálculo de vectores CVSS v3.1, mapeo CWE y redacción de `informes/informe_tecnico.md` e `informes/informe_ejecutivo.md`.
   - Resumen: 6 hallazgos → 1 Crítica (VULN-01, 9.1), 2 Altas (VULN-02 8.1, VULN-03 7.5), 3 Medias (VULN-04 5.9, VULN-05 5.3, VULN-06 5.3).
   - Categorías cubiertas: A05, A01, A04, A07, A02 (5 distintas).
+- `[2026-12-04 20:33] [PTES-F4 / F5]` Intercepción y reproducción de las 6 vulnerabilidades mediante proxy **OWASP ZAP** (`127.0.0.1:8080`, 14 transacciones HTTP) → COMPLETADO (`evidencias/burp_zap/yogurjs.session`, `reporte_zap.html`, `history_zap.har`).
+- `[2026-12-07 17:02] [PTES-F7]` Renderizado de diagramas y gráficos en PNG (`informes/diagramas/*.png`), completado de Anexos A–F y compilación final de `informes/informe_tecnico.pdf` (24 págs sin anexos + 4 de anexos) e `informes/informe_ejecutivo.pdf` (portada + 5 págs).
