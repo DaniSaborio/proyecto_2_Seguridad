@@ -39,8 +39,6 @@
 │   ├── diagramas/                   Diagramas y gráficos en PNG de alta resolución
 │   ├── informe_tecnico.{md,html,pdf}   Informe técnico (50%)
 │   └── informe_ejecutivo.{md,html,pdf} Informe ejecutivo (30%)
-├── guion_defensa.html               Guion cronológico de video para la defensa (20%)
-├── guion_proyecto.html              Panel de apoyo de auditoría
 └── Vagrantfile                      Despliegue de la caja negra
 ```
 
