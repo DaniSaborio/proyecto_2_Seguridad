@@ -14,14 +14,12 @@
 - **Daniel Saborio** — Líder de Pruebas Técnicas e Informe Técnico  
 - **Alejandro Cordero** — Líder de Análisis de Impacto e Informe Ejecutivo  
 
-**Fecha de Entrega:** 1 de diciembre de 2026  
+**Fecha de Entrega:** 7 de diciembre de 2026  
 **Clasificación del Documento:** Confidencial — Uso exclusivo académico (ITI-922)
 
----
+<!-- PAGEBREAK -->
 
 # 2. Resumen Ejecutivo Técnico
-
-*(Extensión objetivo: 1–2 páginas)*
 
 El presente informe documenta los resultados de la auditoría de seguridad mediante pruebas de penetración (*pentesting*) bajo modalidad de **caja negra** realizada sobre la aplicación **YogurJS** (`https://yogurjs.iti922.tusandbox.com`), una plataforma web de facturación y gestión administrativa con roles de usuario para pequeñas empresas (*"Invoicing app for small businesses"*).
 
@@ -46,8 +44,6 @@ La evaluación identificó y confirmó **6 vulnerabilidades distribuidas en 5 ca
 ---
 
 # 3. Alcance y Reglas de Engagement
-
-*(Extensión objetivo: 2–3 páginas)*
 
 ## 3.1 Objetivos de la Auditoría
 1. Evaluar la postura de seguridad de **YogurJS** desde la perspectiva de un actor externo sin acceso previo al código fuente ni al sistema operativo del servidor.
@@ -84,37 +80,25 @@ La evaluación identificó y confirmó **6 vulnerabilidades distribuidas en 5 ca
 
 # 4. Metodología
 
-*(Extensión objetivo: 2–3 páginas)*
-
 La evaluación se estructuró siguiendo las **7 fases del estándar PTES** (*Penetration Testing Execution Standard*), integrando los procedimientos de prueba de la **OWASP Web Security Testing Guide (WSTG) v4.2** y clasificando las debilidades bajo el **OWASP Top 10:2025**, **CWE** y **CVSS v3.1**.
 
-```mermaid
-flowchart LR
-    F1["1. Pre-engagement"] --> F2["2. Intelligence Gathering"]
-    F2 --> F3["3. Threat Modeling"]
-    F3 --> F4["4. Vulnerability Analysis"]
-    F4 --> F5["5. Verification / PoC"]
-    F5 --> F6["6. Post-Evaluation"]
-    F6 --> F7["7. Reporting"]
-```
+![Flujo de las 7 Fases de PTES aplicadas en la auditoría](diagramas/ptes_fases.png)
 
 ## 4.1 Tabla de Herramientas Utilizadas
 
 | Herramienta | Versión | Fase PTES | Propósito en la Auditoría |
 | :--- | :--- | :--- | :--- |
-| **Nmap** | 7.993 | Fase 2 | Descubrimiento de puertos, identificación del proxy `nginx`, cabeceras HTTP y certificado TLS |
-| **DevTools del Navegador** | Firefox / Chromium | Fases 2, 4 | Inspección de DOM, cookies de sesión y chunks de JavaScript (`/_next/static/chunks/*.js`) para descubrir rutas y Server Actions |
-| **cURL** | 8.x | Fases 2, 4, 5 | Reproducción determinista de peticiones HTTP/2, inyección SQL y manipulación de cookies |
-| **Burp Suite / OWASP ZAP** | Community | Fases 2, 4, 5 | Intercepción de tráfico HTTPS y manipulación de peticiones y Server Actions de Next.js |
-| **md5sum / CyberChef** | GNU coreutils 9.x | Fase 5 | Verificación de que los hash almacenados son MD5 sin sal y crackeo por diccionario |
+| **Nmap** | 7.993 | Fase 2 | Descubrimiento de puertos (`80/tcp`, `443/tcp`), identificación del proxy `nginx`, cabeceras HTTP y certificado TLS (`nmap_scan.txt`) |
+| **OWASP ZAP** | 2.16 | Fases 2, 4, 5 | Proxy interceptor HTTPS (`127.0.0.1:8080`), inspección y reenvío manual de las 6 vulnerabilidades; sesión exportada en `evidencias/burp_zap/yogurjs.session`, `reporte_zap.html` e `history_zap.har` |
+| **DevTools del Navegador** | Firefox / Chromium | Fases 2, 4 | Inspección de DOM, cookies (`session`, `role`) y bundles JS (`/_next/static/chunks/*.js`) para descubrir rutas y Server Actions |
+| **cURL** | 8.x | Fases 2, 4, 5 | Reproducción determinista y auditable de peticiones HTTP/2 y verificación automatizada mediante `poc_all.sh` |
+| **md5sum / CyberChef** | GNU coreutils 9.x | Fase 5 | Verificación offline de hashing débil (MD5 sin sal) sobre los hashes obtenidos en laboratorio |
 
-> **Nota metodológica:** las herramientas automatizadas se usaron como apoyo; cada hallazgo fue verificado y explotado manualmente. El script consolidado `evidencias/poc_scripts/poc_all.sh` reproduce los 6 hallazgos de forma determinista (salida en `evidencias/tool_outputs/poc_all_output.txt`).
+> **Nota metodológica:** las herramientas automatizadas se usaron únicamente como apoyo al análisis manual; cada hallazgo fue confirmado sin falsos positivos y es reproducible mediante `evidencias/poc_scripts/poc_all.sh` (salida en `evidencias/tool_outputs/poc_all_output.txt`).
 
 ---
 
 # 5. Reconocimiento (Intelligence Gathering)
-
-*(Extensión objetivo: 3–5 páginas)*
 
 ## 5.1 Fingerprinting Tecnológico (`WSTG-INFO-02`, `WSTG-INFO-08`)
 A partir del escaneo inicial (`evidencias/tool_outputs/nmap_scan.txt`) y el análisis de respuestas HTTP:
@@ -147,7 +131,7 @@ https://yogurjs.iti922.tusandbox.com/
 
 | ID | Tipo | Ubicación / Ruta | Método HTTP | Parámetros / Campos | Autenticación Requerida |
 | :--- | :--- | :--- | :---: | :--- | :---: |
-| **EP-01** | Server Action (Form) | `/login` | `POST` | `email`, `password`, cabecera `Next-Action: 602b7589653bfeea4d5d49aed277d97d83c7dd3741` | No |
+| **EP-01** | Server Action (Form) | `/login` | `POST` | `email`, `password`, cabecera `Next-Action` (ID `602b7589...dd3741`) | No |
 | **EP-02** | API REST (JSON) | `/api/login` | `POST` | `email`, `password` | No |
 | **EP-03** | API REST (query) | `/api/products` | `GET` | `q` (búsqueda) | No |
 | **EP-04** | API REST (path) | `/api/invoices/{id}` | `GET` | `id` (entero) | **No (debería requerir)** |
@@ -164,8 +148,6 @@ https://yogurjs.iti922.tusandbox.com/
 ---
 
 # 6. Modelado de Amenazas (Threat Modeling)
-
-*(Extensión objetivo: 2–3 páginas)*
 
 ## 6.1 Activos Críticos del Negocio (YogurJS)
 
@@ -190,20 +172,7 @@ https://yogurjs.iti922.tusandbox.com/
 
 ## 6.3 Diagrama de Superficie de Ataque
 
-```mermaid
-flowchart TD
-    Ext["Usuario / Atacante Externo (Red 192.168.56.0/24)"] -->|HTTPS 443| Nginx["Proxy Inverso (nginx)"]
-    Nginx --> Next["Aplicación YogurJS (Next.js App Router)"]
-    Next --> Login["/login + /api/login (Auth)"]
-    Next --> Prod["/api/products (Búsqueda)"]
-    Next --> Inv["/api/invoices/{id} (Facturas)"]
-    Next --> Dash["/dashboard · /users (RSC protegidas)"]
-    Login --> Session["Cookies: session (HttpOnly) + role (texto plano)"]
-    Prod --> DB[("PostgreSQL 17.12 · db=yogur")]
-    Inv --> DB
-    Dash --> RBAC["Control de Acceso por Rol (cookie role)"]
-    RBAC --> DB
-```
+![Diagrama de Superficie de Ataque de la plataforma YogurJS](diagramas/superficie_ataque.png)
 
 ---
 
@@ -255,8 +224,9 @@ GET /api/products?q=zzz%25' UNION SELECT 99, name||' <'||email||'> role='||role|
 "name":"Vera Viewer <viewer@yogur.test> role=viewer :: 4b2a1529867b8d697685b1722ccd0149"
 ```
 
-**Captura de Evidencia:** `../evidencias/screenshots/inpv_sqli_version_01.png`, `../evidencias/screenshots/inpv_sqli_users_01.png`  
-**Salidas crudas:** `../evidencias/tool_outputs/sqli_users_dump.json`, `../evidencias/tool_outputs/sqli_clients_dump.json`
+![Evidencia VULN-01: Volcado de usuarios vía GET https://yogurjs.iti922.tusandbox.com/api/products?q=](../evidencias/screenshots/inpv_sqli_users_01.png)
+
+**Archivos de evidencia:** `../evidencias/screenshots/inpv_sqli_version_01.png`, `../evidencias/screenshots/inpv_sqli_users_01.png`, `../evidencias/tool_outputs/sqli_users_dump.json`, `../evidencias/tool_outputs/sqli_clients_dump.json`
 
 ### e. Datos o Acceso Obtenido y Condiciones de Reproducibilidad
 - **Datos alcanzados:** tabla `users` completa (3 cuentas con hash y rol), tabla `clients` completa (5 clientes con correo, teléfono y cédula jurídica), y acceso de lectura a `invoices`.
@@ -264,7 +234,7 @@ GET /api/products?q=zzz%25' UNION SELECT 99, name||' <'||email||'> role='||role|
 
 ### f. Remediación
 - **Solución Inmediata (*Workaround*):** aplicar una lista blanca de caracteres sobre `q` y rechazar peticiones con `'`, `--`, `UNION`; añadir una regla WAF/nginx temporal.
-- **Solución Permanente:** usar **consultas parametrizadas / *prepared statements*** (por ejemplo, `pool.query('... WHERE name ILIKE $1', ['%'+q+'%'])`); aplicar el principio de mínimo privilegio al rol de BD (`yogur` no debería leer la tabla `users` desde el servicio de catálogo).
+- **Solución Permanente:** usar **consultas parametrizadas** (*prepared statements*, por ejemplo, `pool.query('... WHERE name ILIKE $1', ['%'+q+'%'])`); aplicar el principio de mínimo privilegio al rol de BD (`yogur` no debería leer la tabla `users` desde el servicio de catálogo).
 
 ---
 
@@ -303,7 +273,9 @@ viewer + role=viewer -> /users : 307
 viewer + role=admin  -> /users : 200 (200 = ADMIN)
 ```
 
-**Captura de Evidencia:** `../evidencias/screenshots/authz_privesc_viewer_as_admin_01.png`, `../evidencias/screenshots/authz_admin_users_01.png`, `../evidencias/screenshots/authz_admin_dashboard_01.png`
+![Evidencia VULN-02: Panel https://yogurjs.iti922.tusandbox.com/users accesible con sesión viewer y cookie role=admin](../evidencias/screenshots/authz_privesc_viewer_as_admin_01.png)
+
+**Archivos de evidencia:** `../evidencias/screenshots/authz_privesc_viewer_as_admin_01.png`, `../evidencias/screenshots/authz_admin_users_01.png`, `../evidencias/screenshots/authz_admin_dashboard_01.png`
 
 ### e. Datos o Acceso Obtenido y Condiciones de Reproducibilidad
 - **Acceso alcanzado:** panel de administración `/users` y funciones de gestión con rol `admin`, partiendo de una cuenta `viewer`.
@@ -350,7 +322,9 @@ factura 4: "client_name":"Tico Tours"          "total":40.12
 factura 5: "client_name":"Libreria Central"    "total":41.95
 ```
 
-**Captura de Evidencia:** `../evidencias/screenshots/authz_idor_invoice_01.png`
+![Evidencia VULN-03: Lectura de factura sin autenticación en GET https://yogurjs.iti922.tusandbox.com/api/invoices/1](../evidencias/screenshots/authz_idor_invoice_01.png)
+
+**Archivo de evidencia:** `../evidencias/screenshots/authz_idor_invoice_01.png`
 
 ### e. Datos o Acceso Obtenido y Condiciones de Reproducibilidad
 - **Datos alcanzados:** todas las facturas enumerables (cliente y monto), sin credenciales.
@@ -416,14 +390,27 @@ Dos problemas en el mismo endpoint:
 2. **Fuga de credencial:** en un login exitoso, la respuesta JSON incluye el campo `password_hash`, exponiendo material sensible innecesariamente al cliente.
 
 ### d. Prueba de Concepto (PoC) Paso a Paso
-```text
-usuario inexistente: {"error":"No such user"}
-usuario válido (clave mala): {"error":"Wrong password"}
 
-login correcto (admin): "role":"admin"  "password_hash":"21232f297a57a5a743894a0e4a801fc3"
+**Petición HTTP (enumeración y autenticación en `/api/login`):**
+```http
+POST /api/login HTTP/1.1
+Host: yogurjs.iti922.tusandbox.com
+Content-Type: application/json
+
+{"email":"admin@yogur.test","password":"<verificado_en_laboratorio>"}
 ```
 
-**Captura de Evidencia:** `../evidencias/screenshots/login_athn_01.png`
+**Respuestas observadas:**
+```text
+1) Usuario inexistente → HTTP 401: {"error":"No such user"}
+2) Usuario válido (clave incorrecta) → HTTP 401: {"error":"Wrong password"}
+3) Login exitoso → HTTP 200 (Set-Cookie: session=... HttpOnly; role=admin):
+   {"token":"1.1796466819...","user":{"id":1,"name":"Ana Admin","email":"admin@yogur.test","role":"admin","active":true,"password_hash":"21232f297a57a5a743894a0e4a801fc3"}}
+```
+
+![Evidencia VULN-05: Pantalla de autenticación en https://yogurjs.iti922.tusandbox.com/login (petición completa capturada en evidencias/burp_zap/history_zap.har)](../evidencias/screenshots/login_athn_01.png)
+
+**Archivos de evidencia:** `../evidencias/screenshots/login_athn_01.png`, `../evidencias/burp_zap/history_zap.har` (mensajes ZAP #9–#11)
 
 ### e. Datos o Acceso Obtenido y Condiciones de Reproducibilidad
 - **Datos alcanzados:** confirmación de cuentas válidas por enumeración (sin autenticación) y exposición del `password_hash` tras un login exitoso.
@@ -458,7 +445,9 @@ La respuesta de `/api/products` incluye un campo `query` con la **sentencia SQL 
 {"query":"SELECT id, name, kind, price, tax_rate FROM products WHERE name ILIKE '%Web%' ORDER BY name","rows":[{"id":1,"name":"Web hosting","kind":"service","price":120,"tax_rate":13}]}
 ```
 
-**Captura de Evidencia:** `../evidencias/screenshots/conf_products_queryecho_01.png`
+![Evidencia VULN-06: Campo query con sentencia SQL cruda en GET https://yogurjs.iti922.tusandbox.com/api/products?q=zzz](../evidencias/screenshots/conf_products_queryecho_01.png)
+
+**Archivo de evidencia:** `../evidencias/screenshots/conf_products_queryecho_01.png`
 
 ### e. Datos o Acceso Obtenido y Condiciones de Reproducibilidad
 - **Datos alcanzados:** esquema parcial de la base de datos y confirmación del vector de inyección.
@@ -472,8 +461,6 @@ La respuesta de `/api/products` incluye un campo `query` con la **sentencia SQL 
 
 # 8. Post-Explotación y Cadenas de Ataque
 
-*(Extensión objetivo: 3–5 páginas)*
-
 ## 8.1 Análisis de Impacto por Hallazgo Crítico
 
 | Hallazgo | Acceso Inicial | Escalamiento Alcanzado | Persistencia Posible | Datos Accesibles | Impacto CIA (C / I / D) |
@@ -486,13 +473,7 @@ La respuesta de `/api/products` incluye un campo `query` con la **sentencia SQL 
 
 La auditoría demostró una cadena completa de compromiso que parte de un atacante **sin credenciales** y culmina en control administrativo:
 
-```mermaid
-flowchart LR
-    P1["1. Recon: /api/products refleja la consulta SQL (VULN-06)"] --> P2["2. SQLi UNION en q= → volcado de users con hash y roles (VULN-01)"]
-    P2 --> P3["3. Hash MD5 sin sal → crackeo trivial: admin:admin (VULN-04)"]
-    P3 --> P4["4. Login como admin / o viewer + cookie role=admin (VULN-02)"]
-    P4 --> P5["5. Control total: panel /users, facturas y datos fiscales de clientes (VULN-03)"]
-```
+![Diagrama de la Cadena de Ataque de anónimo a administrador en YogurJS](diagramas/cadena_ataque.png)
 
 **Narrativa:** la divulgación de la consulta (VULN-06) confirma el punto de inyección; la SQLi (VULN-01) extrae la tabla `users`; el hashing débil (VULN-04) revierte las contraseñas al instante; con ellas —o directamente manipulando la cookie `role` (VULN-02)— se obtiene acceso administrativo; y de forma paralela (VULN-03) ya se exponía toda la facturación sin autenticación alguna. El tiempo estimado de ejecución de la cadena completa es inferior a 10 minutos.
 
@@ -500,36 +481,27 @@ flowchart LR
 
 # 9. Matriz de Vulnerabilidades
 
-*(Extensión objetivo: 1–2 páginas)*
-
 ## 9.1 Tabla Consolidada de Hallazgos
 
 | ID | Nombre del Hallazgo | Categoría OWASP Top 10:2025 | CWE | CVSS v3.1 | Severidad | Estado |
 | :---: | :--- | :--- | :---: | :---: | :---: | :---: |
-| **VULN-01** | Inyección SQL no autenticada en `/api/products` | A05:2025 — Injection | CWE-89 | 9.1 | 🔴 Crítica | Confirmado |
-| **VULN-02** | Escalada de privilegios por cookie `role` | A01:2025 — Broken Access Control | CWE-602 | 8.1 | 🟠 Alta | Confirmado |
-| **VULN-03** | IDOR / falta de auth en `/api/invoices/{id}` | A01:2025 — Broken Access Control | CWE-639 | 7.5 | 🟠 Alta | Confirmado |
-| **VULN-04** | Contraseñas en MD5 sin sal | A04:2025 — Cryptographic Failures | CWE-916 | 5.9 | 🟡 Media | Confirmado |
-| **VULN-05** | Fuga de `password_hash` y enumeración en `/api/login` | A07:2025 — Authentication Failures | CWE-204 | 5.3 | 🟡 Media | Confirmado |
-| **VULN-06** | Divulgación de la consulta SQL cruda | A02:2025 — Security Misconfiguration | CWE-209 | 5.3 | 🟡 Media | Confirmado |
+| **VULN-01** | Inyección SQL no autenticada en `/api/products` | A05:2025 — Injection | CWE-89 | 9.1 | Crítica | Confirmado |
+| **VULN-02** | Escalada de privilegios por cookie `role` | A01:2025 — Broken Access Control | CWE-602 | 8.1 | Alta | Confirmado |
+| **VULN-03** | IDOR / falta de auth en `/api/invoices/{id}` | A01:2025 — Broken Access Control | CWE-639 | 7.5 | Alta | Confirmado |
+| **VULN-04** | Contraseñas en MD5 sin sal | A04:2025 — Cryptographic Failures | CWE-916 | 5.9 | Media | Confirmado |
+| **VULN-05** | Fuga de `password_hash` y enumeración en `/api/login` | A07:2025 — Authentication Failures | CWE-204 | 5.3 | Media | Confirmado |
+| **VULN-06** | Divulgación de la consulta SQL cruda | A02:2025 — Security Misconfiguration | CWE-209 | 5.3 | Media | Confirmado |
 
 ## 9.2 Distribución por Severidad y Categoría
 
-```mermaid
-pie showData
-    title Hallazgos por Severidad
-    "Crítica" : 1
-    "Alta" : 2
-    "Media" : 3
-```
+![Gráficos de Distribución de Hallazgos por Severidad y Categoría OWASP Top 10:2025](diagramas/hallazgos_severidad_categoria.png)
 
-- **Por categoría OWASP:** A01 (2), A05 (1), A04 (1), A07 (1), A02 (1) → **5 categorías distintas**, cumpliendo el requisito mínimo.
+- **Por severidad:** 1 Crítica (16.7 %), 2 Altas (33.3 %), 3 Medias (50.0 %), 0 Bajas.
+- **Por categoría OWASP Top 10:2025:** A01 (2), A05 (1), A04 (1), A07 (1), A02 (1) → **5 categorías distintas**, cumpliendo el requisito mínimo del enunciado.
 
 ---
 
 # 10. Conclusiones y Recomendaciones
-
-*(Extensión objetivo: 3–4 páginas)*
 
 ## 10.1 Patrones de Debilidad Observados
 1. **Confianza en el cliente en arquitecturas Next.js:** el rol se transporta en una cookie manipulable (VULN-02) y la interfaz asume controles que el servidor no aplica. Las rutas de API y Server Actions son endpoints HTTP públicos y deben validar sesión y autorización en cada invocación.
@@ -553,13 +525,82 @@ pie showData
 
 ---
 
+<!-- PAGEBREAK -->
+
 # 11. Anexos
 
-- **Anexo A — Glosario de Términos:** PTES, OWASP WSTG, CVSS, CWE, RSC (React Server Components), SQLi, IDOR, RBAC, MD5.
-- **Anexo B — Salidas de Herramientas:** `evidencias/tool_outputs/nmap_scan.txt`, `poc_all_output.txt`, `sqli_users_dump.json`, `sqli_clients_dump.json`, `admin_cookies.txt`.
-- **Anexo C — Desglose de Cálculos CVSS:** vectores completos documentados en cada hallazgo (§7) y consolidados en la matriz (§9.1).
-- **Anexo D — Scripts de PoC:** `evidencias/poc_scripts/poc_all.sh` (reproduce los 6 hallazgos), `login_try.sh`.
-- **Anexo E — Bitácora Completa:** `bitacora/lab_notebook.md`.
-- **Anexo F — Contribuciones por Integrante:**
-  - **Daniel Saborio:** reconocimiento, explotación de VULN-01 a VULN-06, scripts de PoC y redacción del informe técnico.
-  - **Alejandro Cordero:** modelado de amenazas, análisis de impacto y cadenas de ataque, cálculo CVSS y redacción del informe ejecutivo.
+## Anexo A — Glosario de Términos Técnicos
+
+| Término | Definición |
+| :--- | :--- |
+| **PTES** | *Penetration Testing Execution Standard*: estándar metodológico de 7 fases para ejecutar auditorías de seguridad profesionales. |
+| **OWASP WSTG v4.2** | *Web Security Testing Guide*: guía técnica de OWASP con casos de prueba estandarizados (ej. `WSTG-INPV-05`, `WSTG-ATHZ-04`). |
+| **OWASP Top 10:2025** | Clasificación internacional de las 10 categorías de riesgo más críticas en aplicaciones web. |
+| **CVSS v3.1** | *Common Vulnerability Scoring System*: métrica estándar de 0.0 a 10.0 que cuantifica severidad según vector de ataque e impacto CIA. |
+| **CWE** | *Common Weakness Enumeration*: catálogo estándar que identifica la causa raíz de una debilidad de software (ej. `CWE-89`). |
+| **SQLi** | Inyección SQL: vulnerabilidad que permite alterar consultas a la base de datos mediante entrada no parametrizada. |
+| **IDOR** | *Insecure Direct Object Reference*: acceso no autorizado a registros de otros usuarios cambiando un identificador directo (ej. `/api/invoices/1`). |
+| **RBAC** | *Role-Based Access Control*: modelo de control de acceso basado en los roles asignados a cada usuario. |
+| **RSC / Server Actions** | *React Server Components* y acciones de servidor en Next.js que exponen endpoints HTTP internos (`Next-Action`). |
+| **MD5 sin sal** | Algoritmo criptográfico obsoleto y rápido, vulnerable a diccionarios y tablas *rainbow*; inadecuado para contraseñas. |
+| **Workaround vs. Permanente** | Contención temporal rápida para reducir exposición inmediata frente a la eliminación estructural de la causa raíz. |
+
+## Anexo B — Salidas Relevantes de Herramientas
+
+### B.1 Extracto de Reconocimiento Nmap (`evidencias/tool_outputs/nmap_scan.txt`)
+```text
+PORT    STATE SERVICE  VERSION
+80/tcp  open  http     nginx
+443/tcp open  ssl/http nginx
+|_http-title: YogurJS
+| http-headers:
+|   Server: nginx
+|   X-Powered-By: Next.js
+|   Vary: rsc, next-router-state-tree, next-router-prefetch
+| ssl-cert: Subject: commonName=*.iti922.tusandbox.com
+| Issuer: commonName=E8/organizationName=Let's Encrypt (ECDSA 256 bits)
+```
+
+### B.2 Sesión Exportada de OWASP ZAP (`evidencias/burp_zap/`)
+- **Archivos en repositorio:** `yogurjs.session` (+ `.data`, `.properties`, `.script`), `reporte_zap.html` e `history_zap.har`.
+- **Cobertura interceptada (14 transacciones HTTP):** reconocimiento inicial (`/login`, `/dashboard`), eco de consulta y SQLi en `/api/products` (VULN-06, VULN-01), enumeración de facturas `/api/invoices/1` (VULN-03), enumeración y fuga de `password_hash` en `/api/login` (VULN-05), y comparación de respuesta `307` vs. `200` en `/users` al modificar la cookie `role` (VULN-02).
+
+## Anexo C — Desglose de Cálculos CVSS v3.1
+
+| ID | AV | AC | PR | UI | S | C | I | A | Puntaje | Justificación Clave |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
+| **VULN-01** | N | L | N | N | U | H | H | N | **9.1** | Remoto sin login, acceso completo al esquema `yogur`; `A:N` por DoS fuera de alcance. |
+| **VULN-02** | N | L | L | N | U | H | H | N | **8.1** | Requiere cuenta mínima (`PR:L`), eleva a administrador completo en `/users`. |
+| **VULN-03** | N | L | N | N | U | H | N | N | **7.5** | Remoto sin login; lectura directa de facturas de clientes (`C:H`, solo lectura). |
+| **VULN-04** | N | H | N | N | U | H | N | N | **5.9** | Requiere obtener previamente los hashes (`AC:H`); compromete todas las cuentas. |
+| **VULN-05** | N | L | N | N | U | L | N | N | **5.3** | Enumeración sin login + exposición parcial de hash en respuesta autenticada (`C:L`). |
+| **VULN-06** | N | L | N | N | U | L | N | N | **5.3** | Divulgación de sentencia SQL interna y estructura de columnas sin autenticación (`C:L`). |
+
+## Anexo D — Scripts de PoC Reproducibles
+
+- **`evidencias/poc_scripts/poc_all.sh`:** script Bash consolidado de **solo lectura** (no destructivo) que reproduce en orden determinista las 6 vulnerabilidades (VULN-06, VULN-01, VULN-04, VULN-03, VULN-05 y VULN-02) contra `https://yogurjs.iti922.tusandbox.com`. Salida de referencia guardada en `evidencias/tool_outputs/poc_all_output.txt`.
+- **`evidencias/poc_scripts/login_try.sh`:** script auxiliar de verificación de autenticación y cookies de sesión.
+
+## Anexo E — Resumen Cronológico de la Bitácora (`bitacora/lab_notebook.md`)
+
+| Fecha y Hora | Fase / WSTG | Prueba Ejecutada | Resultado |
+| :--- | :--- | :--- | :--- |
+| `2026-11-30 14:15` | PTES-F1 | Definición de alcance autorizado y arranque de VM (`vagrant up`) | Completado (`HTTP 200`) |
+| `2026-11-30 14:40` | WSTG-INFO-02/08 | Escaneo Nmap puertos 80/443, TLS Let's Encrypt y cabeceras Next.js | Completado (`nmap_scan.txt`) |
+| `2026-11-30 15:05` | WSTG-INFO-03 | Verificación de `/robots.txt`, `/sitemap.xml` y `/.well-known/` | Negativo (sin fuga) |
+| `2026-11-30 15:15` | WSTG-ATHZ-01 | Acceso anónimo directo a `/dashboard` y `/users` sin cookies | Negativo (`HTTP 307` a `/login`) |
+| `2026-11-30 15:20` | WSTG-INFO-05 | Inspección de bundles `/_next/static/chunks/*.js` | Descubiertas rutas `/api/*` y `/users` |
+| `2026-11-30 16:05` | WSTG-ERRH-01 | Prueba de respuesta en `/api/products?q=` | **VULNERABLE** (VULN-06) |
+| `2026-11-30 16:20` | WSTG-INPV-05 | Prueba de inyección SQL en `/api/products?q=` (`version()`, `users`, `clients`) | **VULNERABLE** (VULN-01) |
+| `2026-11-30 17:00` | WSTG-CRYP | Análisis offline de hashes `password_hash` (MD5 sin sal) | **VULNERABLE** (VULN-04) |
+| `2026-11-30 17:15` | WSTG-ATHZ-04 | Enumeración de `/api/invoices/{1..5}` sin cookies | **VULNERABLE** (VULN-03) |
+| `2026-11-30 17:30` | WSTG-ATHN-03 | Pruebas de enumeración y respuesta JSON en `/api/login` | **VULNERABLE** (VULN-05) |
+| `2026-11-30 17:45` | WSTG-ATHZ-02/03 | Sesión `viewer` + modificación de cookie `role=admin` hacia `/users` | **VULNERABLE** (VULN-02) |
+| `2026-12-04 20:33` | PTES-F4/F5 | Reproducción e intercepción de las 6 vulnerabilidades en OWASP ZAP | Completado (`yogurjs.session`) |
+
+## Anexo F — Contribuciones por Integrante
+
+| Integrante | Rol Principal | Contribuciones Documentadas (Pruebas, Informes y Git) |
+| :--- | :--- | :--- |
+| **Daniel Saborio** | Líder Técnico | Configuración de entorno Vagrant, reconocimiento (Nmap y bundles JS), verificación y explotación de VULN-01 a VULN-06, desarrollo de `poc_all.sh`, capturas técnicas y redacción del Informe Técnico. |
+| **Alejandro Cordero** | Líder de Impacto y Negocio | Definición de alcance y reglas de engagement, registro de bitácora, captura y exportación de sesión OWASP ZAP, modelado de amenazas, análisis de impacto CIA/negocio (Ley 8968), cálculos CVSS y redacción del Informe Ejecutivo. |
