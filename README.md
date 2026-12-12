@@ -50,3 +50,8 @@ bash evidencias/poc_scripts/poc_all.sh
 
 Reproduce los 6 hallazgos de forma determinista (solo lectura). Salida de referencia en
 `evidencias/tool_outputs/poc_all_output.txt`.
+
+
+
+Defensa grabada
+https://drive.google.com/drive/folders/1WJSV9Q-lJIgLLJ5Tq0PLt0dE-2R3YAf_?usp=sharing
